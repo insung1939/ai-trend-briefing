@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-27",
+ "origin": "manual",
+ "items": [
+  {
+   "title": "Claude Opus 5.6, AI 성능 평가 1위",
+   "line": "Claude Opus 5.6이 성능 평가 1위. 규칙에 너무 예민하다는 불만도 나와요.",
+   "what": "Anthropic의 새 모델. 1위지만 규칙을 지나치게 지킨다는 지적도 있어요.",
+   "how": "Claude 유료 요금제에서 모델을 선택하세요. 무료는 Sonnet 5.6까지.",
+   "where": "코딩과 반복 업무 자동화. 결과에서 빠진 내용이 없는지는 확인하세요.",
+   "category": "LLM",
+   "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+   "source": "Artificial Analysis",
+   "bars": {
+    "unit": "Artificial Analysis 지능 지수",
+    "rows": [
+     [
+      "Opus 5.6",
+      65
+     ],
+     [
+      "Fable 5.2",
+      62
+     ],
+     [
+      "Opus 5.5",
+      55
+     ]
+    ]
+   }
+  },
+  {
+   "title": "노트북 AI, 최고 모델을 11개월 차이로 추격",
+   "line": "노트북에서 도는 공개 AI가 최고 모델을 약 11개월 차이로 따라잡고 있어요.",
+   "what": "1년 전 최고 수준의 AI를 이제 내 노트북에서 돌릴 수 있다는 분석이에요.",
+   "how": "LM Studio 같은 무료 앱으로 공개 모델을 내려받아 실행하세요.",
+   "where": "인터넷 없이 글 정리나 코딩하기. 분석 기준은 메모리 48GB 맥북이에요.",
+   "category": "오픈소스",
+   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+   "source": "Epoch AI",
+   "flow": [
+    {
+     "icon": "chip",
+     "label": "최고 모델"
+    },
+    {
+     "icon": "find",
+     "label": "약 11개월"
+    },
+    {
+     "icon": "lap",
+     "label": "내 노트북"
+    }
+   ]
+  },
+  {
+   "title": "Horizon, 나만의 AI 뉴스 브리핑 도구",
+   "line": "AI 뉴스를 매일 정리해주는 오픈소스 Horizon이 GitHub에서 인기예요.",
+   "what": "여러 곳의 소식을 모아 매일 브리핑을 만들어주는 오픈소스예요.",
+   "how": "GitHub 안내대로 직접 설치하세요. 무료지만 개발 지식이 필요해요.",
+   "where": "관심 분야 소식 모아보기. 브리핑은 영어와 중국어로 나와요.",
+   "category": "뜨는 툴",
+   "url": "https://github.com/Thysrael/Horizon",
+   "source": "GitHub",
+   "flow": [
+    {
+     "icon": "doc",
+     "label": "소식 모으기"
+    },
+    {
+     "icon": "chip",
+     "label": "AI가 선별"
+    },
+    {
+     "icon": "chat",
+     "label": "매일 브리핑"
+    }
+   ]
+  }
+ ]
+}

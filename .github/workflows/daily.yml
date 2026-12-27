@@ -1,0 +1,78 @@
+name: 매일 AI 브리핑
+on:
+  schedule:
+    - cron: "17 7 * * *"
+      timezone: "Asia/Seoul"
+    - cron: "47 8 * * *"
+      timezone: "Asia/Seoul"
+  push:
+    branches: [main]
+    paths: ["site/**", "data/**"]
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "카카오톡도 보내기"
+        type: boolean
+        default: false
+concurrency:
+  group: daily
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: python -m unittest discover -s tests
+      - name: 오늘 소식 만들기 (이미 있으면 건너뜀)
+        if: github.event_name != 'push'
+        run: python -m briefing make
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "소식 추가" && git push)
+      - name: 웹페이지 묶기
+        run: mkdir -p _site && cp -r site/. _site/ && cp -r data _site/data
+      - uses: actions/upload-pages-artifact@v3
+  deploy:
+    needs: make
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
+  send:
+    needs: deploy
+    if: github.event.schedule == '47 8 * * *' || inputs.send
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: python -m briefing send
+        env:
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+      - name: 발송 기록 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "발송 기록" && git push)

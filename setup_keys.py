@@ -1,0 +1,76 @@
+"""키를 GitHub 비밀 저장소에 넣는다. 입력한 값은 화면과 파일에 남기지 않는다.
+사용: python3 setup_keys.py gemini | kakao"""
+import getpass
+import http.server
+import os
+import secrets
+import subprocess
+import sys
+import urllib.parse
+import webbrowser
+
+from briefing import kakao
+
+REPO = "insung1939/ai-trend-briefing"
+REDIRECT = "http://localhost:8765/callback"
+
+
+def store(name, value):
+    subprocess.run(["gh", "secret", "set", name, "-R", REPO], input=value, text=True, check=True, capture_output=True)
+    print("저장했습니다:", name)
+
+
+def ask(label):
+    v = getpass.getpass(f"{label} (입력해도 화면에 보이지 않습니다): ").strip()
+    return v or sys.exit("값이 비어 있어 멈췄습니다")
+
+
+def login(rest_key):
+    """브라우저로 카카오 로그인을 열고 인가 코드를 받는다."""
+    state, got = secrets.token_urlsafe(16), {}
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(self.path).query))
+            if q.get("state") == state:
+                got.update(q)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write("<h2>끝났습니다. 터미널로 돌아가세요.</h2>".encode())
+
+        def log_message(self, *a):  # 인가 코드가 화면에 남지 않게 한다
+            pass
+
+    url = "https://kauth.kakao.com/oauth/authorize?" + urllib.parse.urlencode(
+        dict(client_id=rest_key, redirect_uri=REDIRECT, response_type="code", scope="talk_message", state=state))
+    with http.server.HTTPServer(("localhost", 8765), Handler) as srv:
+        print("브라우저에서 카카오 로그인 후 '카카오톡 메시지 전송'에 동의하세요")
+        webbrowser.open(url)
+        while not got:
+            srv.handle_request()
+    return got.get("code") or sys.exit(f"로그인 실패: {got.get('error_description', got)}")
+
+
+def setup_kakao():
+    key, secret = ask("REST API 키"), ask("클라이언트 시크릿")
+    res = kakao.post("https://kauth.kakao.com/oauth/token", dict(
+        grant_type="authorization_code", client_id=key, client_secret=secret, redirect_uri=REDIRECT, code=login(key)))
+    if "talk_message" not in res.get("scope", ""):
+        sys.exit("메시지 전송 동의가 없습니다. 동의항목에서 talk_message를 켜고 다시 실행하세요")
+    store("KAKAO_REST_API_KEY", key)
+    store("KAKAO_CLIENT_SECRET", secret)
+    store("KAKAO_REFRESH_TOKEN", res["refresh_token"])
+    os.environ.update(KAKAO_REST_API_KEY=key, KAKAO_CLIENT_SECRET=secret, KAKAO_REFRESH_TOKEN=res["refresh_token"])
+    kakao.send("AI 트렌드 브리핑 연결 시험입니다. 이 메시지가 보이면 성공이에요!", "https://insung1939.github.io/ai-trend-briefing/")
+    print("시험 메시지를 보냈습니다. 휴대폰 알림이 울렸는지 확인하세요")
+
+
+if __name__ == "__main__":
+    what = sys.argv[1] if len(sys.argv) > 1 else ""
+    if what == "gemini":
+        store("GEMINI_API_KEY", ask("Gemini API 키"))
+    elif what == "kakao":
+        setup_kakao()
+    else:
+        sys.exit(__doc__)

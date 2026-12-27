@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 트렌드 브리핑</title><meta name="description" content="매일 아침 AI 소식 3개를 1분에">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fee500'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h10' stroke='%23191919' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#191919,#f3f3f1);--sub:light-dark(#5c5c5c,#b4b4b0);--line:light-dark(#e2e2df,#383836);--soft:light-dark(#f4f4f1,#222220);--sky:light-dark(#b9cfdf,#26333d);--yel:#fee500;--red:light-dark(#c9321b,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.app{padding:28px 20px 60px;max-width:720px;margin:auto}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.02em}
+.note{color:var(--sub);font-size:14px;margin:8px 0 20px}
+#q{width:100%;height:48px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg)}
+.row button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#days button{border-radius:10px}#days button[aria-pressed=true]{background:var(--yel);color:#191919;border-color:var(--yel);font-weight:700}
+h2{font-size:18px;margin:28px 0 4px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 0;display:grid;grid-template-columns:1fr 24px;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary small{color:var(--red);font-size:14px;font-weight:500}summary h3{font-size:20px;line-height:1.35}
+summary svg{transition:transform .2s}details[open] summary svg{transform:rotate(180deg)}
+section{padding:4px 0 24px}h4{margin:0 0 4px;font-size:17px}
+.fig{background:var(--soft);border-radius:12px;padding:14px}
+.flow{display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr;align-items:center;text-align:center;font-size:14px;line-height:1.4}
+.flow i{font-style:normal;font-size:20px;color:var(--red)}
+.ic{width:42px;height:42px;border-radius:11px;background:var(--yel);color:#191919;display:grid;place-items:center;margin:0 auto 8px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps{list-style:none;display:grid;gap:10px}.steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center}
+.steps b{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;text-align:center;font-size:14px;color:var(--sub)}.facts b{display:block;font-size:17px;color:var(--ink)}
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:10px}.uses div{background:var(--soft);border-radius:12px;padding:14px;font-size:15px;line-height:1.5}.uses b{display:block}
+.warn{margin-top:12px;font-size:15px}.warn b{color:var(--red)}
+.end{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:24px}.end button{min-height:44px;border:1px solid var(--ink);background:var(--bg);border-radius:10px;padding:0 16px}.end button[aria-pressed=true]{background:var(--yel);color:#191919;border-color:var(--yel);font-weight:700}
+.none{padding:32px 0;color:var(--sub)}
+@media(max-width:680px){h1{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+dl{margin:16px 0;display:grid;grid-template-columns:92px 1fr;gap:10px 12px}dt{font-weight:700}dd{margin:0}
+.bars div{display:grid;grid-template-columns:84px 1fr 28px;gap:10px;align-items:center;font-size:14px}.bars span{height:12px}.bars i{display:block;height:100%;background:var(--ink);border-radius:3px}.bars div:first-child i{background:var(--yel)}.bars small{color:var(--sub);font-size:13px}
+.end a{min-height:44px;display:grid;place-items:center;padding:0 12px;color:inherit}
+#days{flex-wrap:nowrap;overflow-x:auto;padding:3px}#days button{flex:none}.tools{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px;font-size:14px;color:var(--sub)}
+</style></head><body><main class="app" id="app">
+<h1>AI 트렌드 브리핑</h1><p class="note">매일 아침, 쏟아지는 AI 소식 중 3개만</p>
+<input id="q" type="search" placeholder="지난 소식 검색" aria-label="지난 소식 검색">
+<div class="row" id="cats" aria-label="분야"></div><div class="row" id="days" aria-label="날짜"></div>
+<h2 id="head" aria-live="polite"></h2><div id="list"><p class="none">불러오는 중</p></div>
+<p class="tools">AI가 요약한 내용이에요. 중요한 내용은 원문을 확인하세요.</p>
+</main><script src="app.js"></script></body></html>
