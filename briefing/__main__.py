@@ -30,13 +30,13 @@ def index():
 
 def make(day):
     path = DATA / f"{day}.json"
-    if path.exists():
+    if path.exists() and load(path)["origin"] == "auto":  # 손으로 만든 예시는 실제 결과로 바꾼다
         print(day, "이미 만들어져 있습니다")
         return
     if not os.environ.get("GEMINI_API_KEY"):
         print("::notice::GEMINI_API_KEY가 아직 없어 만들지 않았습니다")
         return
-    recent = [i for p in days()[:7] for i in load(p)["items"]]
+    recent = [i for p in days()[:7] if p.stem != day for i in load(p)["items"]]
     items, status = collect()
     print("수집", len(items), status)
     cands, popular = rank.candidates(items, [i["url"] for i in recent], [i.get("original_title", i["title"]) for i in recent])
