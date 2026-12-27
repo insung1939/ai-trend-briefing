@@ -42,12 +42,13 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 dl{margin:16px 0;display:grid;grid-template-columns:92px 1fr;gap:10px 12px}dt{font-weight:700}dd{margin:0}
 .bars div{display:grid;grid-template-columns:84px 1fr 28px;gap:10px;align-items:center;font-size:14px}.bars span{height:12px}.bars i{display:block;height:100%;background:var(--ink);border-radius:3px}.bars div:first-child i{background:var(--yel)}.bars small{color:var(--sub);font-size:13px}
-.end a{min-height:44px;display:grid;place-items:center;padding:0 12px;color:inherit}
-#days{flex-wrap:nowrap;overflow-x:auto;padding:3px}#days button{flex:none}.tools{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px;font-size:14px;color:var(--sub)}
+.end a{min-height:44px;display:grid;place-items:center;padding:0;color:inherit}
+[hidden]{display:none!important}#days,#spans,#cats{flex-wrap:nowrap;overflow-x:auto;padding:3px;scrollbar-width:none}.row button{flex:none}#spans button{border-radius:10px;padding:0 13px;font-size:15px}#cats{gap:6px}#cats button{padding:0 10px;font-size:15px}#pick{flex-wrap:nowrap}#pick label{flex:1;font-size:14px;color:var(--sub)}#pick input{display:block;width:100%;font-size:16px;color:var(--ink);height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}.tools{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px;font-size:14px;color:var(--sub)}
 </style></head><body><main class="app" id="app">
 <h1>AI 트렌드 브리핑</h1><p class="note">매일 아침, 쏟아지는 AI 소식 중 3개만</p>
-<input id="q" type="search" placeholder="지난 소식 검색" aria-label="지난 소식 검색">
-<div class="row" id="cats" aria-label="분야"></div><div class="row" id="days" aria-label="날짜"></div>
+<input id="q" type="search" placeholder="검색 (예: 클로드, claude)" aria-label="지난 소식 검색">
+<div class="row" id="cats" aria-label="분야"></div><div class="row" id="spans" aria-label="기간"></div><div class="row" id="days" aria-label="날짜"></div>
+<div class="row" id="pick" hidden><label>시작 <input type="date" id="from"></label><label>끝 <input type="date" id="to"></label></div>
 <h2 id="head" aria-live="polite"></h2><div id="list"><p class="none">불러오는 중</p></div>
 <p class="tools">AI가 요약한 내용이에요. 중요한 내용은 원문을 확인하세요.</p>
-</main><script src="app.js"></script></body></html>
+</main><script src="search.js"></script><script src="app.js"></script></body></html>

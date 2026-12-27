@@ -30,7 +30,7 @@ def index():
 
 def make(day):
     path = DATA / f"{day}.json"
-    if path.exists() and load(path)["origin"] == "auto":  # 손으로 만든 예시는 실제 결과로 바꾼다
+    if path.exists() and load(path)["origin"] == "auto" and os.environ.get("FORCE") != "true":  # 손으로 만든 예시는 실제 결과로 바꾼다
         print(day, "이미 만들어져 있습니다")
         return
     if not os.environ.get("GEMINI_API_KEY"):
@@ -42,12 +42,27 @@ def make(day):
     cands, popular = rank.candidates(items, [i["url"] for i in recent], [i.get("original_title", i["title"]) for i in recent])
     if len(cands) < 3:
         sys.exit("후보가 3개보다 적습니다. 출처 상태를 확인하세요")
-    three = write.make_three(cands)
+    last_try = dt.datetime.now(KST).time() >= dt.time(8, 40)
+    try:
+        three = write.make_three(cands)
+    except llm.LLMError as e:
+        if last_try:
+            raise
+        print(f"::warning::AI가 혼잡해 다음 예약 때 다시 만듭니다 ({str(e)[:120]})")
+        return
+    if len(three) < 3 and not last_try:
+        print(f"::warning::{len(three)}개만 통과해 다음 예약 때 다시 만듭니다")
+        return
     if not three:
         sys.exit("검사를 통과한 소식이 없습니다")
+    try:
+        pairs = write.blind(three, popular, cands)
+    except llm.LLMError as e:  # 비교 자료가 없어도 브리핑은 나간다
+        print(f"::warning::비교 자료를 만들지 못했습니다 ({str(e)[:120]})")
+        pairs = []
     brief = lambda x: {k: x[k] for k in ("title", "url", "source", "sources", "heat", "points")}
     save(path, dict(date=day, origin="auto", made_at=dt.datetime.now(KST).isoformat(timespec="seconds"),
-                    collected=len(items), models=sorted(set(llm.used)), status=status, items=three,
+                    collected=len(items), models=sorted(set(llm.used)), status=status, items=three, blind=pairs,
                     popular=[brief(x) for x in popular], candidates=[brief(x) for x in cands]))
     index()
     print("완성", [i["title"] for i in three])

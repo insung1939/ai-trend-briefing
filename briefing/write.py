@@ -27,6 +27,7 @@ WRITE_SYSTEM = f"""너는 AI 소식을 쉽게 풀어주는 편집자다. 원문�
 - where: 어디에 써? 개인 생활과 일·공부에서의 일반적인 활용 예와 주의점. 특정 업종에 치우치지 않는다. 한 문장, 60자 이내
 - quote_what: what의 근거가 되는 원문 구절을 한 글자도 바꾸지 말고 그대로 복사 (20~200자)
 - quote_how: how의 근거가 되는 원문 구절을 그대로 복사. 사용법이 없으면 빈 문자열
+- tags: 검색용 이름 3~8개. 회사, 모델, 도구 이름을 한글 표기와 영어 표기 둘 다 넣는다 (예: "클로드", "Claude")
 - flow: 핵심을 보여주는 3단계 그림. label은 8자 이내, icon은 목록에서 고른다
 - 숫자는 원문에 있는 것만, 원문과 같은 표기로 쓴다. {SAFE}"""
 
@@ -47,6 +48,7 @@ PICK_SCHEMA = obj(picks={"type": "array", "items": obj(
     id={"type": "integer"}, slot={"type": "string", "enum": ["llm", "tool", "free"]},
     category={"type": "string", "enum": CATEGORIES}, reason=S)})
 WRITE_SCHEMA = obj(title=S, line=S, what=S, how=S, where=S, quote_what=S, quote_how=S,
+                   tags={"type": "array", "items": S},
                    flow={"type": "array", "minItems": 3, "maxItems": 3,
                          "items": obj(icon={"type": "string", "enum": ICONS}, label=S)})
 CHECK_SCHEMA = obj(errors={"type": "array", "items": S})
@@ -153,3 +155,21 @@ def make_three(cands, log=print):
                          "sources": c["sources"], "heat": c["heat"], "original_title": c["title"], "retried": retried})
             break
     return done
+
+
+LINE_SYSTEM = f"""각 소식이 무엇인지 한국어 한 줄(40자 이내)로 적는다. Gemini는 "제미나이"로 쓴다. 개발 용어는 쉬운 말로 풀고 "~하는 도구", "~했다는 소식"처럼 자연스럽게 끝낸다. 모두 같은 말투로, 좋고 나쁨을 평가하지 않고 사실만 쓴다. 입력 순서와 id를 그대로 지킨다. {SAFE}"""
+LINE_SCHEMA = obj(lines={"type": "array", "items": obj(id={"type": "integer"}, text=S)})
+
+
+def blind(three, popular, cands):
+    """AI 선별과 인기순을 섞어, 어느 쪽인지 모른 채 비교할 수 있게 같은 형식의 한 줄로 만든다."""
+    src = {c["url"]: c for c in [*cands, *popular]}
+    rows = {}
+    for who, items in (("ai", three), ("popular", popular)):
+        for x in items:
+            rows.setdefault(x["url"], []).append(who)
+    ask = [dict(id=n, title=src[u]["title"], desc=src[u]["desc"][:300]) for n, u in enumerate(rows)]
+    lines = {x["id"]: x["text"] for x in llm.ask(LINE_SYSTEM, json.dumps(ask, ensure_ascii=False), LINE_SCHEMA)["lines"]}
+    if set(lines) != set(range(len(rows))):
+        raise llm.LLMError("비교용 문장의 개수가 맞지 않습니다")
+    return [dict(text=lines[n], url=u, by=by) for n, (u, by) in enumerate(rows.items())]

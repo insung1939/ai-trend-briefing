@@ -3,13 +3,10 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 const link = u => /^https?:\/\//.test(u) ? esc(u) : '#';
 const ic = n => `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n] || I.doc}"/></svg>`;
-const store = {
-  get(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 저장이 막힌 브라우저 */ } },
-};
-const CATS = ['전체', 'LLM', '오픈소스', '뜨는 툴', '활용·이슈', '나중에 공부'];
+const CATS = ['전체', 'LLM', '오픈소스', '뜨는 툴', '활용·이슈'];
 const label = d => { const t = new Date(d + 'T00:00:00'); return `${t.getMonth() + 1}/${t.getDate()} ${'일월화수목금토'[t.getDay()]}`; };
-let all = [], days = [], day = '', cat = '전체', study = store.get('study'), useful = store.get('useful');
+const SPANS = [['day', '하루'], ['7', '7일'], ['30', '30일'], ['all', '전체'], ['pick', '날짜 지정']];
+let all = [], days = [], day = '', cat = '전체', span = 'day';
 
 const visual = x => x.bars
   ? `<div class="fig bars">${x.bars.rows.map(([n, v]) => `<div>${esc(n)}<span><i style="width:${+v / Math.max(...x.bars.rows.map(r => +r[1])) * 100}%"></i></span><b>${esc(v)}</b></div>`).join('')}<small>${esc(x.bars.unit)}</small></div>`
@@ -17,37 +14,40 @@ const visual = x => x.bars
 const card = (x, open, withDay) => `<details ${open ? 'open' : ''}><summary><div><small>${withDay ? label(x.day) + ' · ' : ''}${esc(x.category)}</small><h3>${esc(x.title)}</h3></div>
 <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>${visual(x)}
 <dl><dt>이게 뭐야?</dt><dd>${esc(x.what)}</dd><dt>어떻게 써?</dt><dd>${esc(x.how)}</dd><dt>어디에 써?</dt><dd>${esc(x.where)}</dd></dl>
-<div class="end"><button data-act="useful" data-id="${esc(x.url)}" aria-pressed="${!!useful[x.url]}">${useful[x.url] ? '유용해요 ✓' : '유용해요'}</button>
-<button data-act="study" data-id="${esc(x.url)}" aria-pressed="${!!study[x.url]}">${study[x.url] ? '저장됨 ✓' : '나중에 공부'}</button>
-<a href="${link(x.url)}" target="_blank" rel="noopener">원문 보기</a></div></details>`;
+<div class="end"><a href="${link(x.url)}" target="_blank" rel="noopener">원문 보기</a></div></details>`;
 
-function draw() {
-  const q = $('q').value.trim().toLowerCase(), wide = !!q || cat !== '전체';
-  const r = all.filter(x => (wide || x.day === day)
-    && (cat === '전체' || x.category === cat || (cat === '나중에 공부' && study[x.url]))
-    && (!q || [x.title, x.line, x.what, x.how, x.where, x.source].join(' ').toLowerCase().includes(q)));
-  $('cats').innerHTML = CATS.map(c => `<button data-cat="${c}" aria-pressed="${c === cat}">${c}</button>`).join('');
-  $('days').innerHTML = days.map(d => `<button data-day="${d}" aria-pressed="${!wide && d === day}">${label(d)}</button>`).join('');
-  $('head').textContent = wide ? `모든 날짜에서 ${r.length}개` : `${label(day)} 소식 ${r.length}개`;
-  $('list').innerHTML = r.map((x, i) => card(x, i === 0, wide)).join('') || '<p class="none">아직 해당하는 소식이 없습니다.</p>';
+const shift = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+// 하루 보기에서 검색하거나 분야를 고르면 모든 날짜에서 찾는다
+function range(wide) {
+  if (span === 'day') return wide ? [days.at(-1), days[0]] : [day, day];
+  if (span === 'all') return [days.at(-1), days[0]];
+  if (span === 'pick') return [$('from').value || days.at(-1), $('to').value || days[0]].sort();
+  return [shift(days[0], 1 - span), days[0]];
 }
-function openDay(d) { day = days.includes(d) ? d : days[0]; cat = '전체'; $('q').value = ''; draw(); }
+const button = (key, value, text, on) => `<button data-${key}="${value}" aria-pressed="${on}">${text}</button>`;
+function draw() {
+  const q = $('q').value.trim(), wide = !!q || cat !== '전체' || span !== 'day', [from, to] = range(wide);
+  const r = all.filter(x => x.day >= from && x.day <= to && (cat === '전체' || x.category === cat)
+    && matches([x.title, x.line, x.what, x.how, x.where, x.source, x.original_title, ...(x.tags || [])].join(' '), q));
+  $('cats').innerHTML = CATS.map(c => button('cat', c, c, c === cat)).join('');
+  $('spans').innerHTML = SPANS.map(([k, t]) => button('span', k, t, k === span)).join('');
+  $('days').hidden = span !== 'day'; $('pick').hidden = span !== 'pick';
+  $('days').innerHTML = days.map(d => button('day', d, label(d), !wide && d === day)).join('');
+  $('head').textContent = from === to ? `${label(from)} 소식 ${r.length}개` : `${label(from)} ~ ${label(to)} 소식 ${r.length}개`;
+  $('list').innerHTML = r.map((x, i) => card(x, i === 0, wide)).join('') || '<p class="none">해당하는 소식이 없습니다. 기간을 넓히거나 다른 말로 찾아보세요.</p>';
+}
+function openDay(d) { day = days.includes(d) ? d : days[0]; cat = '전체'; span = 'day'; $('q').value = ''; draw(); }
 
-$('q').addEventListener('input', draw);
+['q', 'from', 'to'].forEach(id => $(id).addEventListener('input', draw));
 addEventListener('hashchange', () => openDay(location.hash.slice(1)));
 $('app').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
-  const {cat: c, day: d, act, id} = b.dataset;
-  if (c) { cat = c; draw(); document.querySelector(`[data-cat="${c}"]`).focus(); }
-  if (d) { history.replaceState(null, '', '#' + d); openDay(d); document.querySelector(`[data-day="${d}"]`).focus(); }
-  if (act) {
-    const box = act === 'study' ? study : useful;
-    if (box[id]) delete box[id]; else box[id] = new Date().toISOString();
-    store.set(act, box);
-    b.setAttribute('aria-pressed', !!box[id]);
-    b.textContent = act === 'study' ? (box[id] ? '저장됨 ✓' : '나중에 공부') : (box[id] ? '유용해요 ✓' : '유용해요');
-  }
+  const [key, value] = Object.entries(b.dataset)[0];
+  if (key === 'cat') cat = value;
+  if (key === 'span') span = value;
+  if (key === 'day') { history.replaceState(null, '', '#' + value); openDay(value); } else draw();
+  document.querySelector(`[data-${key}="${value}"]`).focus();
 });
 (async () => {
   try {
@@ -55,6 +55,8 @@ $('app').addEventListener('click', e => {
     days = await read('index');
     const got = await Promise.allSettled(days.map(read));  // 하루치가 깨져도 나머지는 보여준다
     all = got.flatMap((g, i) => g.status === 'fulfilled' ? g.value.items.map(x => ({...x, day: days[i]})) : []);
+    ['from', 'to'].forEach(id => { $(id).min = days.at(-1); $(id).max = days[0]; });
+    $('from').value = days.at(-1); $('to').value = days[0];
     openDay(location.hash.slice(1));
   } catch {
     $('list').innerHTML = '<p class="none">소식을 불러오지 못했습니다. 잠시 뒤 다시 열어주세요.</p>';

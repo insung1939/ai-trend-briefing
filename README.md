@@ -15,7 +15,7 @@
 | | `data/날짜.json` 저장, 웹페이지 배포 | 없음 |
 | 08:47 | 카카오톡 "나에게 보내기" (하루 한 번) | 없음 |
 
-GitHub 예약 실행은 늦어질 수 있어 도착 시각은 9시 전후입니다. 실패하면 08:07과 08:47에 다시 만듭니다.
+GitHub 예약 실행은 늦어질 수 있어 도착 시각은 9시 전후입니다. 실패하면 08:07과 08:47에 다시 만들고, 08:47 발송이 빠지면 09:17에 보냅니다. 같은 날 두 번 보내지 않습니다.
 Gemini가 혼잡하면 예비 모델로 바꿔 시도합니다. 답한 모델은 데이터의 `models`에 남깁니다.
 
 ## 설정
@@ -27,8 +27,10 @@ python3 setup_keys.py kakao    # 카카오 개발자 앱의 REST API 키와 클�
 
 ## 확인
 ```bash
-python3 -m unittest discover -s tests
+python3 -m unittest discover -s tests && node tests/search.test.js
 ```
-`data/날짜.json`의 `popular`는 같은 날의 단순 인기순 3개입니다. AI가 고른 3개와 비교하는 데 씁니다.
+`data/날짜.json`의 `popular`는 같은 날의 단순 인기순 3개입니다. AI가 고른 3개와 비교하는 데 씁니다. https://insung1939.github.io/ai-trend-briefing/check/ 에서 누가 고른 것인지 모르는 채로 평가합니다.
+
+검색은 한글과 영어 이름을 같은 말로 봅니다. 묶음은 `site/search.js`에 있습니다.
 
 발표자료: https://insung1939.github.io/ai-trend-briefing/deck/

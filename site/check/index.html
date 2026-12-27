@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>소식 평가</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;padding:28px 20px 60px;font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;color:#191919;background:#fff;word-break:keep-all}
+h1{font-size:26px;margin:0 0 6px}p{margin:0 0 16px;color:#5c5c5c}h2{font-size:18px;margin:28px 0 0}
+li{list-style:none;border-top:1px solid #e2e2df;padding:16px 0}ul{margin:8px 0;padding:0}li b{display:block;font-weight:500}li a{color:#5c5c5c;font-size:14px}
+.r{display:flex;gap:8px;margin-top:10px}button{font:inherit;min-height:44px;border:1px solid #191919;background:#fff;color:inherit;border-radius:10px;padding:0 18px;cursor:pointer}button[aria-pressed=true]{background:#fee500;border-color:#fee500;font-weight:700}
+#sum{background:#f4f4f1;border-radius:12px;padding:18px;margin-top:28px}#sum p{color:#191919}
+</style></head><body><h1>소식 평가</h1><p>읽고 나서 <b>써보거나 남에게 말할 만한</b> 소식인가요? 누가 고른 소식인지는 표시하지 않았어요. 답은 이 기기에만 저장돼요.</p>
+<div id="list">불러오는 중</div><div id="sum" hidden><p id="text"></p><button id="copy">결과 복사</button></div>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+let votes={},days=[];try{votes=JSON.parse(localStorage.getItem('votes'))||{}}catch{}
+const mix=s=>[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261);  // 날마다 순서를 섞되 다시 열어도 같게
+const key=(d,u)=>d+' '+u;
+function draw(){
+  $('list').innerHTML=days.map(({day,blind})=>`<h2>${+day.slice(5,7)}월 ${+day.slice(8)}일</h2><ul>${blind.map(x=>{const k=key(day,x.url),v=votes[k];
+    return `<li><b>${esc(x.text)}</b><a href="${esc(x.url)}" target="_blank" rel="noopener">원문 보기</a><div class="r"><button data-k="${esc(k)}" data-v="1" aria-pressed="${v===1}">네</button><button data-k="${esc(k)}" data-v="0" aria-pressed="${v===0}">아니요</button></div></li>`}).join('')}</ul>`).join('')||'<p>아직 평가할 소식이 없어요.</p>';
+  const done=days.filter(d=>d.blind.every(x=>key(d.day,x.url) in votes));  // 하루치를 다 답해야 집계한다
+  const count=who=>{const r=done.flatMap(d=>d.blind.filter(x=>x.by.includes(who)).map(x=>votes[key(d.day,x.url)]));return `${r.filter(Boolean).length} / ${r.length}`};
+  $('sum').hidden=!done.length;$('text').textContent=`${done.length}일 평가 · AI 선별 ${count('ai')} · 인기순 ${count('popular')}`;
+}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;votes[b.dataset.k]=+b.dataset.v;try{localStorage.setItem('votes',JSON.stringify(votes))}catch{}draw()};
+$('copy').onclick=()=>navigator.clipboard.writeText($('text').textContent).then(()=>$('copy').textContent='복사했어요');
+(async()=>{const get=async f=>(await fetch(`../data/${f}.json`,{cache:'no-cache'})).json();
+  for(const d of await get('index')){try{const x=await get(d);if(x.blind?.length)days.push({day:d,blind:[...x.blind].sort((a,b)=>mix(d+a.url)-mix(d+b.url))})}catch{}}draw()})();
+</script></body></html>

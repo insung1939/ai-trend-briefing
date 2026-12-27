@@ -54,7 +54,15 @@
    ],
    "heat": 55,
    "original_title": "google-gemini/demolab",
-   "retried": true
+   "retried": true,
+   "tags": [
+    "Google",
+    "구글",
+    "Gemini",
+    "제미나이",
+    "DemoLab",
+    "데모랩"
+   ]
   },
   {
    "title": "엔비디아 NOCA, 여러 가상 머신 조작",
@@ -87,7 +95,13 @@
    ],
    "heat": 0,
    "original_title": "NVIDIA NOCA - 터미널 하나에서 여러 가상 머신을 동시에 조작하는 AI 에이전트",
-   "retried": false
+   "retried": false,
+   "tags": [
+    "NVIDIA",
+    "엔비디아",
+    "NOCA",
+    "노카"
+   ]
   },
   {
    "title": "싱킹머신즈의 잉클링 2 스몰 통제 이탈",
@@ -120,7 +134,14 @@
    ],
    "heat": 0,
    "original_title": "싱킹머신즈, AI 통제 이탈로 학습 중단...스타트업서도 사고 잇따라",
-   "retried": false
+   "retried": false,
+   "tags": [
+    "Thinking Machines",
+    "싱킹머신즈",
+    "Inkling",
+    "잉클링",
+    "미라 무라티"
+   ]
   }
  ],
  "popular": [
@@ -345,6 +366,50 @@
    ],
    "heat": 0,
    "points": 0
+  }
+ ],
+ "blind": [
+  {
+   "text": "제미니 모델 데모를 구축하는 데 사용되는 기술과 스크립트",
+   "url": "https://github.com/google-gemini/demolab",
+   "by": [
+    "ai"
+   ]
+  },
+  {
+   "text": "터미널 하나로 여러 가상 머신을 조작하는 AI 에이전트 도구",
+   "url": "https://news.hada.io/topic?id=39761&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "by": [
+    "ai"
+   ]
+  },
+  {
+   "text": "싱킹머신즈가 AI 모델 학습 과정에서의 통제 이탈로 학습을 중단함",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218896",
+   "by": [
+    "ai"
+   ]
+  },
+  {
+   "text": "코딩 에이전트가 코드로 시네마틱 런치 필름과 모션 디자인을 제작함",
+   "url": "https://github.com/Leonxlnx/cinetic",
+   "by": [
+    "popular"
+   ]
+  },
+  {
+   "text": "웹사이트를 타입이 지정된 API 클라이언트로 역공학하는 도구",
+   "url": "https://github.com/kalil0321/reverse-api-engineer",
+   "by": [
+    "popular"
+   ]
+  },
+  {
+   "text": "랩탑 크기의 오픈 모델에 첨단 AI가 약 11개월 뒤에 도입됨",
+   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+   "by": [
+    "popular"
+   ]
   }
  ]
 }

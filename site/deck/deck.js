@@ -1,6 +1,7 @@
-// 발표 전에 바꿀 값. 비율은 써본 기록이 쌓이면 "20 / 30"처럼 적는다
-const RESULT = { popular: "측정 중", ai: "측정 중" };
-const SAVE = { before: 30, after: 3, days: 20 };   // 분, 분, 일 (before는 가정)
+// 발표 전에 바꿀 값
+const RESULT = { popular: "", ai: "" };            // 평가 페이지(../check/)의 결과. 예: "8 / 21". 비어 있으면 검증 계획으로 표시한다
+const COST = { miss: 20, read: 1 };                // 건당 분. 가정
+const SAVE = { before: 30, after: 3, days: 20 };   // 분, 분, 일. before는 가정
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const slides = $$(".slide"), stage = $("#stage");
@@ -35,9 +36,12 @@ addEventListener("resize", fit);
 
 const q = new URLSearchParams(location.search);
 $("#by").textContent = q.get("by") || "";          // 이름은 공개 저장소에 두지 않고 ?by=이름 으로 넣는다
-$("#r-pop").textContent = RESULT.popular; $("#r-ai").textContent = RESULT.ai;
+const measured = RESULT.popular && RESULT.ai;
+$("#stage-name").textContent = measured ? "검증 근거와 한계" : "검증 계획과 한계";
+$("#r-pop").textContent = RESULT.popular || "기록 중"; $("#r-ai").textContent = RESULT.ai || "기록 중";
+$("#miss").textContent = COST.miss; $("#read").textContent = COST.read;
 $("#hours").textContent = ((SAVE.before - SAVE.after) * SAVE.days) / 60;
-$("#calc").textContent = `하루 ${SAVE.before}분 → ${SAVE.after}분, 월 ${SAVE.days}일 기준`;
+$("#calc").textContent = `하루 ${SAVE.before}분 → ${SAVE.after}분, 월 ${SAVE.days}일 기준 추정`;
 
 const fill = (sel, list) => $$(sel).forEach((ol) => ol.replaceChildren(...list.map((t) => Object.assign(document.createElement("li"), { textContent: t }))));
 (async () => {
@@ -46,9 +50,10 @@ const fill = (sel, list) => $$(sel).forEach((ol) => ol.replaceChildren(...list.m
   const day = q.get("day") || days[0], d = await get(day + ".json");
   const [, m, dd] = day.split("-");
   $$("[data-day]").forEach((e) => (e.textContent = `${+m}월 ${+dd}일`));
-  fill("[data-lines]", d.items.map((i) => i.line)); fill("[data-ai]", d.items.map((i) => i.title));
-  fill("[data-pop]", (d.popular || []).map((i) => i.title));
-  if (d.collected) { $('[data-n="collected"]').textContent = d.collected; $('[data-n="cands"]').textContent = d.candidates.length; }
+  const picked = (who, spare) => (d.blind || []).filter((x) => x.by.includes(who)).map((x) => x.text).concat(d.blind?.length ? [] : spare);
+  fill("[data-lines]", d.items.map((x, i) => `${i + 1}. ${x.line}`));
+  fill("[data-ai]", picked("ai", d.items.map((x) => x.title))); fill("[data-pop]", picked("popular", (d.popular || []).map((x) => x.title)));
+  if (d.collected) $$('[data-n="collected"]').forEach((e) => (e.textContent = d.collected));
 })();
 
 n = Math.min(slides.length, Math.max(1, parseInt(location.hash.slice(1)) || 1)) - 1;

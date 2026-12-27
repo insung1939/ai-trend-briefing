@@ -24,6 +24,14 @@
      "icon": "chat",
      "label": "바로 답변"
     }
+   ],
+   "tags": [
+    "ChatGPT",
+    "챗GPT",
+    "OpenAI",
+    "오픈AI",
+    "GPT-Live",
+    "음성"
    ]
   },
   {
@@ -48,6 +56,14 @@
      "icon": "table",
      "label": "정리된 결과"
     }
+   ],
+   "tags": [
+    "Google",
+    "구글",
+    "Gemini",
+    "제미나이",
+    "Helium",
+    "헬륨"
    ]
   }
  ]
