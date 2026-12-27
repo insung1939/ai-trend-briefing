@@ -79,5 +79,27 @@ class Collect(unittest.TestCase):
         self.assertEqual([x["title"] for x in got], ["New AI model"])
 
 
+class LLMFallback(unittest.TestCase):
+    def test_busy_model_moves_to_next(self):
+        import io, json, os, urllib.error
+        from unittest import mock
+        from briefing import llm
+        ok = json.dumps({"candidates": [{"content": {"parts": [{"text": '{"a": 1}'}]}}]}).encode()
+        asked = []
+
+        def fake(req, timeout):
+            asked.append(req.full_url)
+            if "/one:" in req.full_url:
+                raise urllib.error.HTTPError(req.full_url, 503, "busy", {}, io.BytesIO(b"busy"))
+            return io.BytesIO(ok)
+
+        with mock.patch.object(llm, "MODELS", ["one", "two"]), mock.patch.object(llm, "used", []), \
+                mock.patch.dict(os.environ, {"GEMINI_API_KEY": "x"}), mock.patch("urllib.request.urlopen", fake):
+            self.assertEqual(llm.ask("", "", {}), {"a": 1})
+            self.assertEqual(llm.ask("", "", {}), {"a": 1})
+            self.assertEqual(llm.used, ["two", "two"])
+        self.assertEqual(len(asked), 3)  # 두 번째 질문은 혼잡한 모델을 건너뛴다
+
+
 if __name__ == "__main__":
     unittest.main()

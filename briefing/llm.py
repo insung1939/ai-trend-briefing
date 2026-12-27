@@ -5,8 +5,12 @@ import time
 import urllib.error
 import urllib.request
 
-MODELS = [m.strip() for m in (os.environ.get("GEMINI_MODELS") or "gemini-helium,gemini-4-hydrogen").split(",") if m.strip()]
+DEFAULT = "gemini-helium,gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite"
+MODELS = [m.strip() for m in (os.environ.get("GEMINI_MODELS") or DEFAULT).split(",") if m.strip()]
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
+
+
+used = []  # 실제로 답한 모델. 결과 파일에 남긴다
 
 
 class LLMError(RuntimeError):
@@ -24,20 +28,23 @@ def ask(system, prompt, schema):
         "generationConfig": {"responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": schema}}},
     }).encode()
     last = "알 수 없음"
-    for model in MODELS:
-        for wait in (0, 20, 60):
-            time.sleep(wait)
+    for wait in (0, 30, 90):  # 좋은 모델부터 차례로, 모두 혼잡하면 쉬었다가 다시
+        time.sleep(wait)
+        for model in list(MODELS):
             req = urllib.request.Request(URL.format(model), data=body, headers={
                 "Content-Type": "application/json", "x-goog-api-key": key})
             try:
-                with urllib.request.urlopen(req, timeout=180) as r:
+                with urllib.request.urlopen(req, timeout=60) as r:
                     res = json.load(r)
                 parts = res["candidates"][0]["content"]["parts"]
-                return json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
+                out = json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
+                used.append(model)
+                return out
             except urllib.error.HTTPError as e:
                 last = f"{model} HTTP {e.code} {e.read(300).decode('utf-8', 'replace')}"
-                if e.code not in (429, 500, 502, 503, 504):
-                    break  # 다시 해도 같은 오류이므로 다음 모델로
             except (KeyError, IndexError, json.JSONDecodeError, OSError) as e:
                 last = f"{model} {type(e).__name__}"
+            print("다음 모델로:", " ".join(last.split())[:160], flush=True)
+            if len(MODELS) > 1:  # 혼잡한 모델은 이번 실행 동안 맨 뒤로 보낸다
+                MODELS.append(MODELS.pop(MODELS.index(model)))
     raise LLMError(last)

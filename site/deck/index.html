@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쏟아지는 AI 소식, 매일 아침 3개만</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="deck.css"></head><body>
+<main id="stage">
+
+<section class="slide cover" data-title="표지">
+  <p class="kick">디지털금융 특수논제 · 사례발표</p>
+  <h1>쏟아지는 AI 소식,<br><mark>매일 아침 3개만</mark></h1>
+  <p class="lead">AX 담당자의 AI 트렌드 브리핑</p>
+  <p class="by" id="by"></p>
+  <div class="talk" aria-hidden="true"><b>AI 트렌드 브리핑</b><div class="bubble"><h4>오늘의 AI 3가지</h4><ol data-lines></ol><span>자세히 보기</span></div></div>
+</section>
+
+<section class="slide" data-title="문제">
+  <p class="kick">문제</p><h2>AI 담당자인데, <em>또 나만 몰랐다</em></h2>
+  <div class="g3">
+    <div class="card say" data-in="1"><i>💬</i><b>“이 툴 써봤어요?”</b><p>팀원들은 이미 쓰는 중</p></div>
+    <div class="card say" data-in="1"><i>🚀</i><b>“새 모델 나왔던데요”</b><p>대화하다 처음 들음</p></div>
+    <div class="card say" data-in="1"><i>🔎</i><b>“그게 뭐지?”</b><p>나중에 혼자 검색</p></div>
+  </div>
+  <p class="sum" data-in="2">뉴스, 단톡방, 유튜브, 지인. <b>소식이 너무 흩어져 있다</b></p>
+</section>
+
+<section class="slide" data-title="비용">
+  <p class="kick">두 가지 오류의 비용</p><h2>적게 보면 놓치고, <em>많이 보면 안 읽는다</em></h2>
+  <div class="g2">
+    <div class="card cost" data-in="1"><span class="tag">미탐</span><b>중요한 소식을 놓침</b><p>새 툴 검토가 늦어진다</p></div>
+    <div class="card cost" data-in="1"><span class="tag gray">오탐</span><b>쓸모없는 소식을 읽음</b><p>시간을 쓰고, 결국 안 보게 된다</p></div>
+  </div>
+  <div class="rule" data-in="2"><div><strong>3</strong>개</div><div><strong>1</strong>분</div><p>그래서 정한 기준<br><b>하루 3개, 카톡으로 1분</b></p></div>
+</section>
+
+<section class="slide" data-title="데이터">
+  <p class="kick">데이터 · <span data-day></span> 실제 수집</p><h2>공개 출처 13곳에서 <em>3개만 남긴다</em></h2>
+  <div class="funnel">
+    <div class="card" data-in="1"><p>수집</p><strong data-n="collected">86</strong><small>최근 36시간 소식</small></div><i data-in="2">→</i>
+    <div class="card" data-in="2"><p>후보</p><strong data-n="cands">19</strong><small>중복 제거 · 화제성 순</small></div><i data-in="3">→</i>
+    <div class="card hot" data-in="3"><p>오늘의 소식</p><strong>3</strong><small>써볼 수 있고 도움 되는 것</small></div>
+  </div>
+  <p class="sum" data-in="3">OpenAI · Anthropic · Google · Hacker News · GitHub 등 <b>공개 정보만 사용</b></p>
+</section>
+
+<section class="slide" data-title="AI 적용">
+  <p class="kick">AI 적용</p><h2>AI는 <em>고르기와 요약</em>, 딱 두 번만 쓴다</h2>
+  <ol class="pipe">
+    <li><i>📥</i><b>수집</b><small>규칙</small></li><li><i>🔥</i><b>화제성</b><small>규칙</small></li>
+    <li class="ai"><i>🎯</i><b>고르기</b><small>AI</small></li><li class="ai"><i>✍️</i><b>요약</b><small>AI</small></li>
+    <li><i>✅</i><b>원문 대조</b><small>규칙</small></li><li><i>📱</i><b>카톡</b><small>규칙</small></li>
+  </ol>
+  <div class="g3 small">
+    <div class="card" data-in="1"><b>원문을 읽고 쓴다</b><p>기억으로 지어내지 않게</p></div>
+    <div class="card" data-in="2"><b>숫자와 인용을 검사</b><p>틀리면 다음 소식으로 교체</p></div>
+    <div class="card" data-in="3"><b>권한은 글쓰기만</b><p>발송과 링크는 프로그램이</p></div>
+  </div>
+</section>
+
+<section class="slide demo" data-title="데모">
+  <div><p class="kick">데모 · 3분</p><h2>오늘 아침 소식,<br><em>같이 보시죠</em></h2>
+  <img src="qr.svg" alt="서비스 주소 QR 코드"><p class="url">insung1939.github.io/ai-trend-briefing</p></div>
+  <div class="phone"><iframe title="AI 트렌드 브리핑" data-src="../"></iframe></div>
+</section>
+
+<section class="slide" data-title="검증">
+  <p class="kick">검증 · <span data-day></span></p><h2>AI가 고른 3개, <em>인기순보다 나을까?</em></h2>
+  <div class="g2 vs">
+    <div class="card" data-in="1"><h3>단순 인기순</h3><ol data-pop></ol><p class="score">유용했던 비율 <b id="r-pop">측정 중</b></p></div>
+    <div class="card hot" data-in="2"><h3>AI 선별</h3><ol data-ai></ol><p class="score">유용했던 비율 <b id="r-ai">측정 중</b></p></div>
+  </div>
+  <p class="sum" data-in="3">한계: <b>평가자가 나 한 명</b>, 원문이 틀리면 요약도 틀린다</p>
+</section>
+
+<section class="slide" data-title="기대효과">
+  <p class="kick">기대효과와 활용 조건</p><h2>인기순보다 나을 때만 <em>계속 쓴다</em></h2>
+  <div class="end">
+    <div class="card hot"><p>한 달에 아끼는 시간 (추정)</p><strong id="hours">9</strong><span>시간</span><small id="calc"></small></div>
+    <ul>
+      <li class="card" data-in="1"><i>🟢</i><b>계속 쓴다</b><p>AI가 더 유용할 때</p></li>
+      <li class="card" data-in="2"><i>🟡</i><b>고친다</b><p>요약이 원문과 다를 때</p></li>
+      <li class="card" data-in="3"><i>🔴</i><b>AI를 뺀다</b><p>인기순과 차이가 없을 때</p></li>
+    </ul>
+  </div>
+</section>
+
+<div id="bar"></div><p id="pos"></p>
+</main>
+<script src="deck.js"></script></body></html>

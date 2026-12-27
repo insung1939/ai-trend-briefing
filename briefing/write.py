@@ -19,11 +19,12 @@ slot은 세 가지다.
 - free: 위 둘과 다른, 그날 가장 중요한 소식이나 활용법
 slot마다 가장 좋은 순서로 3개씩, 모두 9개를 고른다. 맞는 후보가 부족하면 적게 골라도 된다. 같은 소식을 두 번 고르지 않는다. {SAFE}"""
 WRITE_SYSTEM = f"""너는 AI 소식을 쉽게 풀어주는 편집자다. 원문에 있는 사실만 쓴다. 전문용어는 풀어 쓰고 과장하지 않는다. 문장은 '~예요/~어요' 말투로 끝낸다.
+독자는 개발자가 아니다. API, 프론트엔드, 트래픽, 클라이언트 같은 말은 쉬운 말로 바꾼다. 짧을수록 좋다.
 - title: 화면 제목. line과 같은 핵심을 말하고, 소식의 주인공 이름을 넣는다. 28자 이내
-- line: 카카오톡 한 줄. 무엇이 왜 중요한지, 45자 이내
-- what: 이게 뭐야? 무엇이고 왜 화제인지. 1~2문장, 80자 이내
-- how: 어떻게 써? 시작하는 방법과 비용. 1~2문장, 80자 이내. 원문에 사용법이 없으면 "아직 원문에 사용 방법이 나와 있지 않아요."라고 쓴다
-- where: 어디에 써? 개인 생활과 일·공부에서의 일반적인 활용 예와 주의점. 특정 업종에 치우치지 않는다. 80자 이내
+- line: 카카오톡 한 줄. 반드시 도구나 모델 이름을 넣고, 그래서 뭐가 좋은지(또는 문제인지) 쓴다. 45자 이내
+- what: 이게 뭐야? 무엇인지 한 문장, 50자 이내
+- how: 어떻게 써? 시작하는 방법 한 문장, 50자 이내. 명령어는 쓰지 않는다. 비용은 원문에 있을 때만 쓴다. 원문에 사용법이 없으면 "아직 원문에 사용 방법이 나와 있지 않아요."라고 쓴다
+- where: 어디에 써? 개인 생활과 일·공부에서의 일반적인 활용 예와 주의점. 특정 업종에 치우치지 않는다. 한 문장, 60자 이내
 - quote_what: what의 근거가 되는 원문 구절을 한 글자도 바꾸지 말고 그대로 복사 (20~200자)
 - quote_how: how의 근거가 되는 원문 구절을 그대로 복사. 사용법이 없으면 빈 문자열
 - flow: 핵심을 보여주는 3단계 그림. label은 8자 이내, icon은 목록에서 고른다
@@ -41,14 +42,19 @@ PICK_SCHEMA = obj(picks={"type": "array", "items": obj(
 WRITE_SCHEMA = obj(title=S, line=S, what=S, how=S, where=S, quote_what=S, quote_how=S,
                    flow={"type": "array", "minItems": 3, "maxItems": 3,
                          "items": obj(icon={"type": "string", "enum": ICONS}, label=S)})
-LIMIT = {"title": 36, "line": 52, "what": 110, "how": 110, "where": 110}
+LIMIT = {"title": 36, "line": 52, "what": 75, "how": 75, "where": 85}
 
 
 def source_text(item):
     """요약의 근거가 될 원문. GitHub는 README를 읽는다."""
     m = re.fullmatch(r"https://github\.com/([\w.-]+/[\w.-]+)/?", item["url"])
     url = f"https://raw.githubusercontent.com/{m[1]}/HEAD/README.md" if m else item["url"]
-    raw = get(url).decode("utf-8", "replace")
+    try:
+        raw = get(url).decode("utf-8", "replace")
+    except OSError:
+        if len(item["desc"]) < 200:
+            raise
+        return f"{item['title']}\n{item['desc']}"  # 페이지가 막힌 곳은 RSS가 제공한 요약만 근거로 쓴다
     if not m:
         raw = re.sub(r"(?is)<(script|style|svg|nav|header|footer|form|noscript)\b.*?</\1>", " ", raw)
         body = re.search(r"(?is)<article\b.*?</article>", raw) or re.search(r"(?is)<main\b.*?</main>", raw)
@@ -97,7 +103,7 @@ def pick(cands):
 def write(item):
     """(요약, 남은 문제, 재작성 여부). 원문을 못 읽으면 ValueError."""
     src = source_text(item)
-    if len(src) < 500:
+    if len(src) < 200:
         raise ValueError("원문이 너무 짧음")
     prompt = f"출처: {item['source']}\n주소: {item['url']}\n\n<원문>\n{src}\n</원문>"
     d = llm.ask(WRITE_SYSTEM, prompt, WRITE_SCHEMA)

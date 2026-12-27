@@ -64,7 +64,7 @@ def parse_feed(raw, name, kind, since):
             v.setdefault(c.tag.split("}")[-1], (c.text or "").strip() or c.get("href", ""))
         t = parse_time(v.get("pubDate") or v.get("published") or v.get("updated") or v.get("date"))
         title = clean(v.get("title"))
-        desc = clean(v.get("description") or v.get("summary") or v.get("content"))
+        desc = clean(v.get("description") or v.get("summary") or v.get("content"), 700)
         if t and t >= since and AI.search(f"{title} {desc}"):
             out.append(dict(source=name, kind=kind, title=title, url=v.get("link", ""),
                             time=t.isoformat(), points=0, desc=desc))

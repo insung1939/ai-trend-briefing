@@ -5,7 +5,7 @@ import os
 import pathlib
 import sys
 
-from . import kakao, rank, write
+from . import kakao, llm, rank, write
 from .collect import KST, collect
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
@@ -47,7 +47,7 @@ def make(day):
         sys.exit("검사를 통과한 소식이 없습니다")
     brief = lambda x: {k: x[k] for k in ("title", "url", "source", "sources", "heat", "points")}
     save(path, dict(date=day, origin="auto", made_at=dt.datetime.now(KST).isoformat(timespec="seconds"),
-                    collected=len(items), status=status, items=three,
+                    collected=len(items), models=sorted(set(llm.used)), status=status, items=three,
                     popular=[brief(x) for x in popular], candidates=[brief(x) for x in cands]))
     index()
     print("완성", [i["title"] for i in three])
