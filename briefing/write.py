@@ -30,6 +30,13 @@ WRITE_SYSTEM = f"""너는 AI 소식을 쉽게 풀어주는 편집자다. 원문�
 - flow: 핵심을 보여주는 3단계 그림. label은 8자 이내, icon은 목록에서 고른다
 - 숫자는 원문에 있는 것만, 원문과 같은 표기로 쓴다. {SAFE}"""
 
+CHECK_SYSTEM = f"""너는 꼼꼼한 사실 확인 담당자다. 요약의 title, line, what, how, where를 원문과 한 문장씩 비교해 틀린 것만 찾는다.
+항목의 뜻: title 제목, line 한 줄 소개, what 이게 뭐야, how 어떻게 써, where 어디에 써(활용 예와 주의점. 장소가 아니다).
+형식이나 문체는 보지 않고 사실만 본다.
+특히 본다: 숫자가 무엇에 대한 것인지("20일로 줄임"과 "20일을 줄임"은 다르다), 서로 다른 모델·제품·회사의 사실을 섞었는지, 계획이나 주장을 확정된 사실로 썼는지, title과 line이 서로 맞는지.
+쉽게 풀어 쓴 표현, 생략, where의 일반적인 활용 예와 주의점은 틀린 것이 아니다. 틀린 것이 없으면 빈 목록을 돌려준다.
+errors의 각 항목에는 어디가 왜 틀렸고 원문은 무엇인지 한 문장으로 쓴다. {SAFE}"""
+
 
 def obj(**props):
     return {"type": "object", "properties": props, "required": list(props)}
@@ -42,6 +49,7 @@ PICK_SCHEMA = obj(picks={"type": "array", "items": obj(
 WRITE_SCHEMA = obj(title=S, line=S, what=S, how=S, where=S, quote_what=S, quote_how=S,
                    flow={"type": "array", "minItems": 3, "maxItems": 3,
                          "items": obj(icon={"type": "string", "enum": ICONS}, label=S)})
+CHECK_SCHEMA = obj(errors={"type": "array", "items": S})
 LIMIT = {"title": 36, "line": 52, "what": 75, "how": 75, "where": 85}
 
 
@@ -100,6 +108,15 @@ def pick(cands):
     return out
 
 
+def check(d, src):
+    """형식과 숫자는 규칙으로, 뜻은 AI로 검사한다. 규칙에서 걸리면 AI는 부르지 않는다."""
+    bad = problems(d, src)
+    if bad:
+        return bad
+    text = json.dumps({k: d[k] for k in LIMIT}, ensure_ascii=False)
+    return [f"사실 오류: {e}" for e in llm.ask(CHECK_SYSTEM, f"<원문>\n{src}\n</원문>\n\n<요약>\n{text}\n</요약>", CHECK_SCHEMA)["errors"]]
+
+
 def write(item):
     """(요약, 남은 문제, 재작성 여부). 원문을 못 읽으면 ValueError."""
     src = source_text(item)
@@ -107,11 +124,11 @@ def write(item):
         raise ValueError("원문이 너무 짧음")
     prompt = f"출처: {item['source']}\n주소: {item['url']}\n\n<원문>\n{src}\n</원문>"
     d = llm.ask(WRITE_SYSTEM, prompt, WRITE_SCHEMA)
-    bad = problems(d, src)
+    bad = check(d, src)
     if not bad:
         return d, [], False
     d2 = llm.ask(WRITE_SYSTEM, f"{prompt}\n\n앞서 쓴 결과:\n{json.dumps(d, ensure_ascii=False)}\n\n고칠 점:\n- " + "\n- ".join(bad), WRITE_SCHEMA)
-    return d2, problems(d2, src), True
+    return d2, check(d2, src), True
 
 
 def make_three(cands, log=print):
