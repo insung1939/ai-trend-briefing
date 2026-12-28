@@ -82,10 +82,12 @@ def send(day):
     if day in sent:
         print(day, "이미 보냈습니다")
         return
-    kakao.send(kakao.message(day, load(path)["items"]), f"{SITE}#{day}")
+    text, url = kakao.message(day, load(path)["items"]), f"{SITE}#{day}"
+    kakao.send(text, url)  # 주인 발송은 예전과 같다. 실패하면 여기서 멈추고 다음 예약 때 다시 보낸다
     sent[day] = dt.datetime.now(KST).isoformat(timespec="seconds")
     save(log, sent)
     print("발송 완료")
+    kakao.send_members(text, url)
 
 
 if __name__ == "__main__":

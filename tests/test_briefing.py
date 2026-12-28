@@ -65,6 +65,18 @@ class Kakao(unittest.TestCase):
         self.assertLessEqual(len(m), 200)
         self.assertTrue(m.startswith("[12/28] 오늘의 AI 3가지"))
 
+    def test_member_failure_does_not_stop_others(self):
+        env = {"KAKAO_MEMBER_1": "가:t1", "KAKAO_MEMBER_3": "나:t3", "KAKAO_MEMBER_2": ""}
+        calls = []
+        def fake(text, url, refresh=None, slot=None):
+            calls.append(slot[1])
+            if refresh == "t1":
+                raise RuntimeError("만료")
+        with mock.patch.dict("os.environ", env), mock.patch.object(kakao, "send", fake):
+            failed = kakao.send_members("본문", "https://x", log=lambda *_: None)
+        self.assertEqual(calls, ["가", "나"])
+        self.assertEqual(failed, ["가"])
+
     def test_short_lines_untouched(self):
         self.assertIn("1. 짧아요.", kakao.message("2026-12-28", [{"line": "짧아요."}]))
 
