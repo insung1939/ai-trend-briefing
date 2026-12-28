@@ -1,0 +1,229 @@
+{
+ "date": "2026-12-21",
+ "origin": "backfill",
+ "made_at": "2026-12-28T10:23:09+09:00",
+ "collected": 32,
+ "models": [
+  "gemini-3.5-flash",
+  "gemini-3.6-flash",
+  "gemini-helium"
+ ],
+ "status": {
+  "OpenAI": 0,
+  "Google AI": 0,
+  "Google DeepMind": 0,
+  "Hugging Face": 0,
+  "Simon Willison": 2,
+  "GeekNews": 0,
+  "TechCrunch": 0,
+  "The Verge": 0,
+  "Ars Technica": 0,
+  "AI타임스": 0,
+  "Anthropic": 0,
+  "Hacker News": 30,
+  "GitHub daily": "과거 날짜라 건너뜀",
+  "GitHub weekly": "과거 날짜라 건너뜀"
+ },
+ "items": [
+  {
+   "title": "앤트로픽, 과학적 자유의 위협인가",
+   "line": "앤트로픽이 과학적 자유에 큰 위협이 되고 있다는 주장이 제기되었어요.",
+   "what": "앤트로픽이 과학적 자유를 위협하는 주요 요소가 되고 있다는 지적이에요.",
+   "how": "아직 원문에 사용 방법이 나와 있지 않아요.",
+   "where": "AI 연구나 학술 활동 시 관련 정책과 규제의 영향에 주의가 필요해요.",
+   "quote_what": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "quote_how": "",
+   "tags": [
+    "앤트로픽",
+    "Anthropic",
+    "해커뉴스",
+    "Hacker News",
+    "과학적 자유"
+   ],
+   "flow": [
+    {
+     "icon": "doc",
+     "label": "주장 제기"
+    },
+    {
+     "icon": "chat",
+     "label": "논의 확산"
+    },
+    {
+     "icon": "find",
+     "label": "영향 점검"
+    }
+   ],
+   "category": "활용·이슈",
+   "reason": "Hacker News에서 댓글 971개가 달리며 가장 크게 주목받은 이슈로, Anthropic이 과학적 자유를 위협한다는 논란을 다뤄 AI 업계의 핵심 갈등 흐름을 파악하기 좋습니다.",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 60,
+   "original_title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "retried": false
+  },
+  {
+   "title": "무단 AI 학습을 막는 MITNC-1.1 라이선스",
+   "line": "MITNC-1.1 라이선스는 독점 AI 기업의 코드 무단 학습과 사용을 막아줘요.",
+   "what": "공개 지식을 학습하고 대중에겐 AI 기술을 닫아버리는 기업을 제한하는 사용 규칙이에요.",
+   "how": "프로젝트 저장소 폴더에 본인 이름을 넣은 라이선스 문서를 추가하면 돼요.",
+   "where": "내가 만든 코드나 자료가 거대 AI 기업의 무단 학습에 쓰이지 않도록 보호할 때 써요.",
+   "quote_what": "`MITNC-1.1` gives MIT-style rights to use, copy, modify, merge, publish, distribute, sublicense, and sell code, research, prose, benchmarks, datasets, and weights — and reserves every right",
+   "quote_how": "Commit `LICENSE` at the repo root (GitHub shows it as `Other`).",
+   "tags": [
+    "MITNC",
+    "엠아이티엔씨",
+    "라이선스",
+    "License",
+    "AI 학습 방지",
+    "The Shop"
+   ],
+   "flow": [
+    {
+     "icon": "doc",
+     "label": "라이선스 선택"
+    },
+    {
+     "icon": "code",
+     "label": "저장소에 추가"
+    },
+    {
+     "icon": "ok",
+     "label": "무단학습 방지"
+    }
+   ],
+   "category": "활용·이슈",
+   "reason": "MIT + NO CLAUDE 라이선스(MITNC-1.0)가 Hacker News에서 댓글 549개를 모으며 화제가 돼, AI 관련 라이선스 논의와 개발자 커뮤니티의 반응을 확인할 수 있습니다.",
+   "url": "https://github.com/the-shop/mitnc",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 58,
+   "original_title": "MIT + NO CLAUDE License (MITNC-1.0)",
+   "retried": false
+  }
+ ],
+ "blind": [
+  {
+   "text": "앤스로픽이 과학적 자유를 위협하고 있다는 주장이 나왔다는 소식",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497",
+   "by": [
+    "ai",
+    "popular"
+   ]
+  },
+  {
+   "text": "클로드의 이용을 제한하는 새로운 오픈소스 라이선스가 등장했다는 소식",
+   "url": "https://github.com/the-shop/mitnc",
+   "by": [
+    "ai",
+    "popular"
+   ]
+  },
+  {
+   "text": "웹사이트에서 앤스로픽의 트래픽을 차단하는 방법이 공유되었다는 소식",
+   "url": "https://github.com/LEXUGE/robotic",
+   "by": [
+    "popular"
+   ]
+  }
+ ],
+ "popular": [
+  {
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 60,
+   "points": 2950
+  },
+  {
+   "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+   "url": "https://github.com/the-shop/mitnc",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 58,
+   "points": 2164
+  },
+  {
+   "title": "Block Anthropic traffic from your websites",
+   "url": "https://github.com/LEXUGE/robotic",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 56,
+   "points": 1663
+  }
+ ],
+ "candidates": [
+  {
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 60,
+   "points": 2950
+  },
+  {
+   "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+   "url": "https://github.com/the-shop/mitnc",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 58,
+   "points": 2164
+  },
+  {
+   "title": "Block Anthropic traffic from your websites",
+   "url": "https://github.com/LEXUGE/robotic",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 56,
+   "points": 1663
+  },
+  {
+   "title": "Don't pay Claude API rates",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 52,
+   "points": 994
+  },
+  {
+   "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
+   "url": "https://simonwillison.net/2026/Dec/19/datasette-io/",
+   "source": "Simon Willison",
+   "sources": [
+    "Simon Willison"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "Quoting Maciej Cegłowski",
+   "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
+   "source": "Simon Willison",
+   "sources": [
+    "Simon Willison"
+   ],
+   "heat": 0,
+   "points": 0
+  }
+ ]
+}
