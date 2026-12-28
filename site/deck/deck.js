@@ -50,9 +50,10 @@ const fill = (sel, list) => $$(sel).forEach((ol) => ol.replaceChildren(...list.m
   const day = q.get("day") || days[0], d = await get(day + ".json");
   const [, m, dd] = day.split("-");
   $$("[data-day]").forEach((e) => (e.textContent = `${+m}월 ${+dd}일`));
-  const picked = (who, spare) => (d.blind || []).filter((x) => x.by.includes(who)).map((x) => x.text).concat(d.blind?.length ? [] : spare);
+  const picked = (who, spare) => (d.blind || []).filter((x) => x.by.includes(who)).map((x) => x.text + (x.by.length > 1 ? "\u0000" : "")).concat(d.blind?.length ? [] : spare);
   fill("[data-lines]", d.items.map((x, i) => `${i + 1}. ${x.line}`));
   fill("[data-ai]", picked("ai", d.items.map((x) => x.title))); fill("[data-pop]", picked("popular", (d.popular || []).map((x) => x.title)));
+  $$(".vs li").forEach((li) => { if (li.textContent.endsWith("\u0000")) { li.textContent = li.textContent.slice(0, -1); li.append(" ", Object.assign(document.createElement("small"), { textContent: "(양쪽 모두)" })); } });
   if (d.collected) $$('[data-n="collected"]').forEach((e) => (e.textContent = d.collected));
 })();
 
