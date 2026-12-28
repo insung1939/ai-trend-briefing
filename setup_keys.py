@@ -60,7 +60,8 @@ def authorize(key, secret, prompt=None):
     res = kakao.post("https://kauth.kakao.com/oauth/token", dict(
         grant_type="authorization_code", client_id=key, client_secret=secret, redirect_uri=REDIRECT, code=login(key, prompt)))
     if "talk_message" not in res.get("scope", ""):
-        sys.exit("메시지 전송 동의가 없습니다. 동의항목에서 talk_message를 켜고 다시 실행하세요")
+        sys.exit("로그인은 됐지만 '카카오톡 메시지 전송'에 동의하지 않았습니다. 다시 실행해 동의 화면에서 이 항목을 체크하세요.\n"
+                 "동의 화면에 이 항목이 아예 없었다면, 카카오 개발자 사이트 > 앱 > 멤버에서 이 사람을 Viewer로 추가한 뒤 다시 실행하세요")
     return res
 
 
