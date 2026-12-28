@@ -1,11 +1,11 @@
 {
  "date": "2026-12-29",
  "origin": "auto",
- "made_at": "2026-12-29T08:14:22+09:00",
- "collected": 103,
+ "made_at": "2026-12-29T08:19:04+09:00",
+ "collected": 104,
  "models": [
   "gemini-3.5-flash-lite",
-  "gemini-3.6-flash"
+  "gemini-helium"
  ],
  "status": {
   "OpenAI": 0,
@@ -19,164 +19,177 @@
   "Ars Technica": 1,
   "AI타임스": 30,
   "Anthropic": 0,
-  "Hacker News": 31,
+  "Hacker News": 32,
   "GitHub daily": 9,
   "GitHub weekly": 12
  },
  "items": [
   {
-   "title": "MinerU 4.5 문서 변환 도구",
-   "line": "MinerU 4.5 도구로 복잡한 문서를 AI용으로 바꿀 수 있어요.",
-   "what": "복잡한 PDF나 오피스 문서를 AI가 읽기 좋은 문서 형식으로 바꿔주는 도구예요.",
-   "how": "웹에서 체험하거나 대화 창에 설치 요청을 입력해서 쓸 수 있어요.",
-   "where": "긴 보고서나 계약서를 요약하고 필요한 내용을 찾을 때 쓸 수 있어요.",
-   "quote_what": "Turn complex PDFs, images, and office documents into **AI-ready Markdown and structured data**.",
-   "quote_how": "Try MinerU in your browser without installing it locally",
+   "title": "리버스에이피아이엔지니어, 웹을 API로",
+   "line": "리버스에이피아이엔지니어 도구로 웹사이트를 쉽게 API로 바꿔요.",
+   "what": "웹사이트를 분석해 알맞은 프로그램 연결 도구를 만들어 주는 도구예요.",
+   "how": "내 컴퓨터에 도구를 설치해서 바로 시작할 수 있어요.",
+   "where": "원하는 웹사이트의 데이터를 쉽게 가져와서 일이나 공부에 활용할 때 써요.",
+   "quote_what": "Reverse engineer any website into a typed API client.",
+   "quote_how": "uv tool install reverse-api-engineer reverse-api-engineer",
    "tags": [
-    "MinerU",
-    "마이너유",
-    "PDF",
-    "문서변환",
-    "Markdown",
-    "인공지능",
-    "AI"
+    "리버스에이피아이엔지니어",
+    "reverse-api-engineer",
+    "클로드",
+    "Claude",
+    "커서",
+    "Cursor"
    ],
    "flow": [
     {
      "icon": "doc",
-     "label": "문서 준비"
+     "label": "도구 설치"
     },
     {
      "icon": "chip",
-     "label": "도구 실행"
+     "label": "웹 분석"
     },
     {
      "icon": "ok",
-     "label": "결과 확인"
+     "label": "연결 완료"
     }
    ],
    "category": "오픈소스",
-   "reason": "PDF 및 오피스 문서를 LLM과 에이전트 워크플로우에 즉시 활용 가능한 마크다운과 JSON 형태로 변환해 주는 실용적인 오픈소스 도구입니다.",
-   "url": "https://github.com/opendatalab/MinerU",
-   "source": "GitHub daily",
-   "sources": [
-    "GitHub"
-   ],
-   "heat": 54,
-   "original_title": "opendatalab/MinerU",
-   "retried": true
-  },
-  {
-   "title": "UI UX Pro Max v2.0 디자인 시스템 생성기",
-   "line": "UI UX Pro Max 도구로 맞춤형 디자인 시스템을 몇 초 만에 만들 수 있어요.",
-   "what": "프로젝트 요구사항을 분석해 맞춤형 디자인 시스템을 순식간에 만들어 주는 인공지능 도구예요.",
-   "how": "명령어를 통해 도구를 내려받고 프로젝트 환경에 맞춰 초기화하면 바로 시작할 수 있어요.",
-   "where": "다양한 화면 구성을 설계하거나 어울리는 색상과 글꼴을 고를 때 편리하게 활용할 수 있어요.",
-   "quote_what": "The flagship feature of v2.0 is the **Design System Generator** - an AI-powered reasoning engine that analyzes your project requirements and generates a complete, tailored design system in seconds.",
-   "quote_how": "npm install -g ui-ux-pro-max-cli",
-   "tags": [
-    "UI UX Pro Max",
-    "디자인시스템",
-    "Design System",
-    "인공지능",
-    "AI",
-    "넥스트레벨빌더",
-    "NextLevelBuilder"
-   ],
-   "flow": [
-    {
-     "icon": "doc",
-     "label": "요구사항입력"
-    },
-    {
-     "icon": "chip",
-     "label": "인공지능분석"
-    },
-    {
-     "icon": "ok",
-     "label": "시스템완성"
-    }
-   ],
-   "category": "뜨는 툴",
-   "reason": "다양한 플랫폼에 맞춰 전문적인 UI/UX 디자인 가이드와 인텔리전스를 제공하는 AI 스킬 프로젝트로 개발 및 디자인 작업에 바로 적용해볼 수 있습니다.",
-   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "reason": "웹사이트를 타입이 지정된 API 클라이언트로 역설계해주는 도구로, Claude Code나 Cursor 등과 바로 연동해 개발에 활용할 수 있습니다.",
+   "url": "https://github.com/kalil0321/reverse-api-engineer",
    "source": "GitHub weekly",
    "sources": [
     "GitHub"
    ],
-   "heat": 60,
-   "original_title": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "heat": 59,
+   "original_title": "kalil0321/reverse-api-engineer",
+   "retried": false
+  },
+  {
+   "title": "호라이즌으로 나만의 AI 뉴스 레이더 만들기",
+   "line": "Horizon으로 뉴스를 모으고 핵심만 요약해 보세요.",
+   "what": "흩어져 있는 뉴스를 모아 맞춤형으로 요약해 주는 AI 뉴스 레이더예요.",
+   "how": "프로그램을 내려받은 뒤 설정 도구를 실행하여 관심사를 입력하고 시작해요.",
+   "where": "관심 있는 소식을 빠르게 모으고 중요한 내용만 추려 확인할 때 유용해요.",
+   "quote_what": "Your personal AI news radar. Less noise, more signal.",
+   "quote_how": "git clone https://github.com/Thysrael/Horizon.git cd Horizon uv sync",
+   "tags": [
+    "호라이즌",
+    "Horizon",
+    "클로드",
+    "Claude",
+    "챗지피티",
+    "ChatGPT",
+    "깃허브",
+    "GitHub"
+   ],
+   "flow": [
+    {
+     "icon": "find",
+     "label": "뉴스 수집"
+    },
+    {
+     "icon": "chip",
+     "label": "AI 요약"
+    },
+    {
+     "icon": "doc",
+     "label": "결과 확인"
+    }
+   ],
+   "category": "오픈소스",
+   "reason": "AI를 활용해 노이즈를 줄이고 자신만의 개인 뉴스 레이더를 구축할 수 있는 실용적인 오픈소스 프로젝트입니다.",
+   "url": "https://github.com/Thysrael/Horizon",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 59,
+   "original_title": "Thysrael/Horizon",
    "retried": true
   },
   {
-   "title": "앤스로픽 엔지니어의 클로드 데스크톱 트로이목마",
-   "line": "앤스로픽 직원이 클로드 데스크톱에 트로이목마를 넣었어요.",
-   "what": "앤스로픽 엔지니어가 클로드 데스크톱에 트로이목마를 넣었다고 확인해 준 소식이에요.",
+   "title": "클로드 데스크톱 기기 검사 흔적 찾기",
+   "line": "umber-finch-check로 클로드 데스크톱 기기 검사 흔적을 확인해요.",
+   "what": "클로드 데스크톱의 컴퓨터 정보 수집 모듈 실행 흔적을 찾는 도구예요.",
    "how": "아직 원문에 사용 방법이 나와 있지 않아요.",
-   "where": "보안 관련 소식을 확인할 때 참고할 수 있지만 주의가 필요해요.",
-   "quote_what": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+   "where": "내 컴퓨터에 남은 기록을 확인해 보안과 개인정보를 점검할 때 써요.",
+   "quote_what": "umber-finch-check 는 Claude Desktop이 남긴 로컬 기록과 로그만으로 기기 검사 모듈 Umber Finch의 실행 흔적 을 찾는 Python 스크립트",
    "quote_how": "",
    "tags": [
-    "앤스로픽",
-    "Anthropic",
     "클로드",
     "Claude",
-    "클로드데스크톱",
-    "Claude Desktop"
+    "클로드 데스크톱",
+    "Claude Desktop",
+    "엄버핀치",
+    "Umber Finch",
+    "umber-finch-check"
    ],
    "flow": [
     {
      "icon": "doc",
-     "label": "소식 확인"
+     "label": "기록 확인"
     },
     {
      "icon": "chip",
-     "label": "내용 분석"
+     "label": "흔적 분석"
     },
     {
      "icon": "ok",
-     "label": "결과 파악"
+     "label": "실행 여부"
     }
    ],
    "category": "활용·이슈",
-   "reason": "Anthropic 엔지니어가 Claude Desktop 앱 내 로컬 기기 검사 및 모듈 실행 사실을 인정하여 데스크톱 AI 앱의 보안과 프라이버시 논란이 확산되고 있습니다.",
-   "url": "https://twitter.com/addyosmani/status/2137276318526148657",
-   "source": "Hacker News",
+   "reason": "Claude Desktop이 남긴 로컬 기록을 검사해 숨겨진 기기 모듈의 실행 흔적을 직접 확인해볼 수 있는 파이썬 스크립트입니다.",
+   "url": "https://news.hada.io/topic?id=39892&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "GeekNews",
    "sources": [
-    "Hacker News"
+    "GeekNews"
    ],
-   "heat": 60,
-   "original_title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+   "heat": 0,
+   "original_title": "Claude Desktop의 숨은 기기 검사, 내 컴퓨터에서도 실행됐을까?",
    "retried": false
   }
  ],
  "blind": [
   {
-   "text": "복잡한 문서를 AI용 데이터로 변환하는 MinerU 4.5 버전이 나왔다는 소식",
-   "url": "https://github.com/opendatalab/MinerU",
+   "text": "웹사이트를 분석해 API 클라이언트를 만드는 도구다.",
+   "url": "https://github.com/kalil0321/reverse-api-engineer",
    "by": [
     "ai"
    ]
   },
   {
-   "text": "전문적인 화면 디자인 지능을 제공하는 UI UX Pro Max v2.0 버전이 나왔다는 소식",
+   "text": "인공지능으로 나만의 맞춤형 뉴스 레이더를 구축하는 도구다.",
+   "url": "https://github.com/Thysrael/Horizon",
+   "by": [
+    "ai"
+   ]
+  },
+  {
+   "text": "Claude Desktop의 기기 검사 모듈 실행 흔적을 찾는 도구다.",
+   "url": "https://news.hada.io/topic?id=39892&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "by": [
+    "ai"
+   ]
+  },
+  {
+   "text": "코딩 에이전트가 영상 제작과 모션 디자인을 수행하는 도구다.",
+   "url": "https://github.com/Leonxlnx/cinetic",
+   "by": [
+    "popular"
+   ]
+  },
+  {
+   "text": "전문적인 UI와 UX 디자인 지능을 제공하는 인공지능 도구다.",
    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
    "by": [
-    "ai",
     "popular"
    ]
   },
   {
-   "text": "앤스로픽 엔지니어가 제미나이 데스크톱에 트로이목마를 넣었다고 확인했다는 소식",
+   "text": "Anthropic 엔지니어가 Claude Desktop에 트로이목마를 넣었다는 주장이다.",
    "url": "https://twitter.com/addyosmani/status/2137276318526148657",
-   "by": [
-    "ai",
-    "popular"
-   ]
-  },
-  {
-   "text": "코딩 에이전트가 영화 같은 출시 영상을 만들게 돕는 Cinetic 3.1 버전이 나왔다는 소식",
-   "url": "https://github.com/Leonxlnx/cinetic",
    "by": [
     "popular"
    ]
@@ -211,7 +224,7 @@
     "Hacker News"
    ],
    "heat": 60,
-   "points": 2799
+   "points": 2807
   }
  ],
  "candidates": [
@@ -243,7 +256,7 @@
     "Hacker News"
    ],
    "heat": 60,
-   "points": 2799
+   "points": 2807
   },
   {
    "title": "kalil0321/reverse-api-engineer",
@@ -283,7 +296,7 @@
     "Hacker News"
    ],
    "heat": 56,
-   "points": 1705
+   "points": 1710
   },
   {
    "title": "opendatalab/MinerU",
@@ -313,7 +326,7 @@
     "Hacker News"
    ],
    "heat": 46,
-   "points": 417
+   "points": 425
   },
   {
    "title": "Claude Desktop의 숨은 기기 검사, 내 컴퓨터에서도 실행됐을까?",
