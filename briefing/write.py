@@ -62,6 +62,8 @@ LIMIT = {"title": 36, "line": 52, "what": 75, "how": 75, "where": 85}
 
 def source_text(item):
     """요약의 근거가 될 원문. GitHub는 README를 읽는다."""
+    if re.match(r"https?://(www\.|mobile\.)?(twitter|x)\.com/", item["url"]):  # 로그인·자바스크립트 안내문만 와서 제목만 보고 쓰게 된다
+        raise ValueError("X 글은 원문을 읽을 수 없음")
     m = re.fullmatch(r"https://github\.com/([\w.-]+/[\w.-]+)/?", item["url"])
     url = f"https://raw.githubusercontent.com/{m[1]}/HEAD/README.md" if m else item["url"]
     try:
@@ -162,7 +164,9 @@ def make_three(cands, log=print):
     return done
 
 
-LINE_SYSTEM = f"""각 소식이 무엇인지 한국어 한 줄(40자 이내)로 적는다. Gemini는 "제미나이"로 쓴다. 개발 용어는 쉬운 말로 풀고 "~하는 도구", "~했다는 소식"처럼 자연스럽게 끝낸다. 모두 같은 말투로, 좋고 나쁨을 평가하지 않고 사실만 쓴다. text(원문 앞부분)에 있는 내용만 쓰고, 조사·분석 글을 출시 소식으로 쓰지 않는다. 입력 순서와 id를 그대로 지킨다. {SAFE}"""
+LINE_SYSTEM = f"""각 소식이 무엇인지 한국어 한 줄(40자 이내)로 적는다. 회사와 제품 이름은 원문의 것을 그대로 옮기고 다른 이름으로 바꾸지 않는다(Gemini는 "제미나이", Claude는 "클로드"). 개발 용어는 쉬운 말로 풀고 "~하는 도구", "~했다는 소식"처럼 자연스럽게 끝낸다. 모두 같은 말투로, 좋고 나쁨을 평가하지 않고 사실만 쓴다. text(원문 앞부분)에 있는 내용만 쓰고, 조사·분석 글을 출시 소식으로 쓰지 않는다. 근거가 제목뿐이거나 누군가의 주장이면 "~라는 주장"으로 쓴다. 입력 순서와 id를 그대로 지킨다. {SAFE}"""
+LINE_CHECK_SYSTEM = f"""너는 꼼꼼한 사실 확인 담당자다. id가 같은 원문(title, text)과 한 줄을 비교해 사실이 틀린 것만 찾는다.
+특히 본다: 회사·제품 이름이 바뀌었는지, 분석이나 주장을 출시나 확정된 사실로 썼는지. 생략과 쉬운 표현은 틀린 것이 아니다. 없으면 빈 목록을 돌려준다. {SAFE}"""
 LINE_SCHEMA = obj(lines={"type": "array", "items": obj(id={"type": "integer"}, text=S)})
 
 
@@ -182,7 +186,16 @@ def blind(three, popular, cands):
         for x in items:
             rows.setdefault(x["url"], []).append(who)
     ask = [dict(id=n, title=src[u]["title"], text=excerpt(src[u])) for n, u in enumerate(rows)]
-    lines = {x["id"]: x["text"] for x in llm.ask(LINE_SYSTEM, json.dumps(ask, ensure_ascii=False), LINE_SCHEMA)["lines"]}
-    if set(lines) != set(range(len(rows))):
-        raise llm.LLMError("비교용 문장의 개수가 맞지 않습니다")
+    prompt = json.dumps(ask, ensure_ascii=False)
+    for _ in range(2):  # 틀린 문장이 있으면 한 번 고쳐 쓴다
+        lines = {x["id"]: x["text"] for x in llm.ask(LINE_SYSTEM, prompt, LINE_SCHEMA)["lines"]}
+        if set(lines) != set(range(len(rows))):
+            raise llm.LLMError("비교용 문장의 개수가 맞지 않습니다")
+        text = json.dumps(lines, ensure_ascii=False)
+        bad = llm.ask(LINE_CHECK_SYSTEM, f"<원문>\n{json.dumps(ask, ensure_ascii=False)}\n</원문>\n\n<한 줄>\n{text}\n</한 줄>", CHECK_SCHEMA)["errors"]
+        if not bad:
+            break
+        prompt = f"{json.dumps(ask, ensure_ascii=False)}\n\n앞서 쓴 결과:\n{text}\n\n고칠 점:\n- " + "\n- ".join(bad)
+    else:
+        raise llm.LLMError(f"비교용 문장이 검수를 통과하지 못했습니다: {bad}")
     return [dict(text=lines[n], url=u, by=by) for n, (u, by) in enumerate(rows.items())]

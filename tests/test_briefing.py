@@ -51,6 +51,19 @@ class Check(unittest.TestCase):
         self.assertTrue(write.problems({**GOOD, "quote_how": ""}, SRC))
         self.assertEqual(write.problems({**GOOD, "quote_how": "", "how": "아직 원문에 사용 방법이 나와 있지 않아요."}, SRC), [])
 
+    def test_unreadable_x_post_is_skipped(self):
+        for u in ("https://twitter.com/a/status/1", "https://x.com/a/status/1"):
+            with self.assertRaises(ValueError):
+                write.source_text({"url": u, "title": "t", "desc": ""})
+
+    def test_blind_line_is_rechecked(self):
+        item = {"url": "https://x.com/a/status/1", "title": "Claude news", "desc": "d"}
+        line = lambda t: {"lines": [{"id": 0, "text": t}]}
+        with mock.patch.object(write.llm, "ask", side_effect=[line("제미나이"), {"errors": ["이름"]}, line("클로드"), {"errors": []}]):
+            self.assertEqual(write.blind([item], [item], [item])[0]["text"], "클로드")
+        with mock.patch.object(write.llm, "ask", side_effect=[line("제미나이"), {"errors": ["이름"]}] * 2), self.assertRaises(write.llm.LLMError):
+            write.blind([item], [item], [item])
+
     def test_failed_item_falls_through_to_next(self):
         cands = [{**item(f"t{i}", f"https://a.com/{i}"), "sources": ["x"], "heat": 1} for i in range(5)]
         picks = [dict(id=0, slot="llm", category="LLM", reason=""), dict(id=1, slot="llm", category="LLM", reason=""),
