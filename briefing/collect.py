@@ -26,7 +26,7 @@ FEEDS = {
 }
 AI = re.compile(
     r"\b(ai|llms?|gpt|openai|chatgpt|codex|claude|anthropic|gemini|deepmind|deepseek|qwen|kimi|mistral|llama|"
-    r"agents?|agentic|mcp|rag|hugging ?face|copilot|cursor|diffusion)\b|"
+    r"agents?|agentic|mcp|a2a|rag|hugging ?face|copilot|cursor|diffusion)\b|"
     r"인공지능|에이전트|클로드|제미나이|챗GPT|딥시크|생성형|오픈AI|앤트로픽|모델", re.I)
 
 
@@ -54,7 +54,7 @@ def clean(s, n=300):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(s or ""))).strip()[:n]
 
 
-def parse_feed(raw, name, kind, since):
+def parse_feed(raw, name, kind, since, until=None):
     out = []
     for node in ET.fromstring(raw).iter():
         if node.tag.split("}")[-1] not in ("item", "entry"):
@@ -65,13 +65,13 @@ def parse_feed(raw, name, kind, since):
         t = parse_time(v.get("pubDate") or v.get("published") or v.get("updated") or v.get("date"))
         title = clean(v.get("title"))
         desc = clean(v.get("description") or v.get("summary") or v.get("content"), 700)
-        if t and t >= since and AI.search(f"{title} {desc}"):
+        if t and t >= since and (until is None or t <= until) and AI.search(f"{title} {desc}"):
             out.append(dict(source=name, kind=kind, title=title, url=v.get("link", ""),
                             time=t.isoformat(), points=0, desc=desc))
     return out
 
 
-def anthropic(since):
+def anthropic(since, until=None):
     """RSS가 없어 뉴스 목록 페이지에서 제목과 날짜를 읽는다."""
     page = get("https://www.anthropic.com/news").decode("utf-8", "replace")
     marks = list(re.finditer(r"<time[^>]*>([A-Z][a-z]{2} \d{1,2}, \d{4})</time>", page))
@@ -89,16 +89,18 @@ def anthropic(since):
         title = clean(head[1] if head and not wraps else after.split("</a>")[0], 160)
         # 날짜만 있어 하루의 끝으로 본다
         t = dt.datetime.strptime(m[1], "%b %d, %Y").replace(hour=23, minute=59, tzinfo=dt.timezone.utc)
-        if href and title and t >= since and href not in seen:
+        late = until is not None and t.date() > until.astimezone(dt.timezone.utc).date()  # 날짜만 있어(미국 기준) 그날 글은 모두 넣는다
+        if href and title and t >= since and not late and href not in seen:
             seen.add(href)
             out.append(dict(source="Anthropic", kind="official", title=title, url="https://www.anthropic.com" + href,
                             time=t.isoformat(), points=0, desc=""))
     return out
 
 
-def hacker_news(since):
+def hacker_news(since, until=None):
     q = urllib.parse.urlencode({"tags": "story", "hitsPerPage": 1000,
-                                "numericFilters": f"created_at_i>{int(since.timestamp())},points>20"})
+                                "numericFilters": f"created_at_i>{int(since.timestamp())},points>20"
+                                + (f",created_at_i<{int(until.timestamp())}" if until else "")})
     hits = json.loads(get("https://hn.algolia.com/api/v1/search_by_date?" + q))["hits"]
     return [dict(source="Hacker News", kind="community", title=h["title"],
                  url=h.get("url") or f"https://news.ycombinator.com/item?id={h['objectID']}",
@@ -121,12 +123,14 @@ def github(period):
     return out
 
 
-def collect(hours=36):
-    """(소식 목록, 출처별 상태)를 돌려준다. 한 출처가 실패해도 나머지로 계속한다."""
-    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=hours)
-    jobs = {n: (lambda n=n, u=u, k=k: parse_feed(get(u), n, k, since)) for n, (u, k) in FEEDS.items()}
-    jobs |= {"Anthropic": lambda: anthropic(since), "Hacker News": lambda: hacker_news(since),
-             "GitHub daily": lambda: github("daily"), "GitHub weekly": lambda: github("weekly")}
+def collect(hours=36, until=None):
+    """(소식 목록, 출처별 상태)를 돌려준다. 한 출처가 실패해도 나머지로 계속한다.
+    until을 주면 그 시각 직전 hours시간의 소식으로 과거 브리핑을 다시 만든다."""
+    since = (until or dt.datetime.now(dt.timezone.utc)) - dt.timedelta(hours=hours)
+    jobs = {n: (lambda n=n, u=u, k=k: parse_feed(get(u), n, k, since, until)) for n, (u, k) in FEEDS.items()}
+    jobs |= {"Anthropic": lambda: anthropic(since, until), "Hacker News": lambda: hacker_news(since, until)}
+    if until is None:  # GitHub 트렌딩은 지금 순위만 있어 과거 날짜에는 쓰지 않는다
+        jobs |= {"GitHub daily": lambda: github("daily"), "GitHub weekly": lambda: github("weekly")}
     items, status = [], {}
     with cf.ThreadPoolExecutor(14) as ex:
         for name, fut in {n: ex.submit(j) for n, j in jobs.items()}.items():
@@ -136,4 +140,6 @@ def collect(hours=36):
                 status[name] = len(got)
             except Exception as e:  # 출처 하나의 장애가 전체를 막지 않게 한다
                 status[name] = f"실패: {type(e).__name__}"
+    if until is not None:
+        status |= {"GitHub daily": "과거 날짜라 건너뜀", "GitHub weekly": "과거 날짜라 건너뜀"}
     return items, status

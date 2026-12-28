@@ -78,6 +78,14 @@ class Collect(unittest.TestCase):
         got = collect.parse_feed(xml.encode(), "t", "news", now - dt.timedelta(hours=1))
         self.assertEqual([x["title"] for x in got], ["New AI model"])
 
+    def test_feed_past_window_drops_later_items(self):
+        until = dt.datetime(2026, 12, 21, tzinfo=dt.timezone.utc)
+        row = "<item><title>{}</title><link>https://x.com</link><pubDate>{}</pubDate></item>"
+        xml = "<rss><channel>" + row.format("Before AI", "2026-12-20T12:00:00Z") + row.format("After AI", "2026-12-22T00:00:00Z") \
+              + "</channel></rss>"
+        got = collect.parse_feed(xml.encode(), "t", "news", until - dt.timedelta(hours=36), until)
+        self.assertEqual([x["title"] for x in got], ["Before AI"])
+
 
 class LLMFallback(unittest.TestCase):
     def test_busy_model_moves_to_next(self):
