@@ -52,10 +52,10 @@ def save_refresh_token(token, slot=None):
     if os.environ.get("GH_PAT") and os.environ.get("GITHUB_REPOSITORY"):
         subprocess.run(["gh", "secret", "set", name, "-R", os.environ["GITHUB_REPOSITORY"]],
                        input=value, text=True, check=True, capture_output=True, env={**os.environ, "GH_TOKEN": os.environ["GH_PAT"]})
-        print("카카오 갱신 토큰을 새로 저장했습니다:", slot[1] if slot else "주인")
+        print("카카오 갱신 토큰을 새로 저장했습니다:", f"팀원 {slot[0]}" if slot else "주인")
     else:
-        how = f"python3 setup_keys.py member {slot[0]} {slot[1]}" if slot else "python3 setup_keys.py kakao"
-        print(f"::warning::{slot[1] if slot else '주인'}의 카카오 로그인이 한 달 안에 만료됩니다. 컴퓨터에서 {how} 를 다시 실행하세요")
+        how = f"python3 setup_keys.py member {slot[0]} 이름" if slot else "python3 setup_keys.py kakao"
+        print(f"::warning::{f'팀원 {slot[0]}' if slot else '주인'}의 카카오 로그인이 한 달 안에 만료됩니다. 컴퓨터에서 {how} 를 다시 실행하세요")
 
 
 def send(text, url, refresh=None, slot=None):
@@ -76,16 +76,3 @@ def members():
             name, token = v.split(":", 1)
             out.append((n, name, token))
     return out
-
-
-def send_members(text, url, log=print):
-    """팀원에게 보낸다. 한 명이 실패해도 나머지에게는 보내고, 실패한 이름을 돌려준다."""
-    failed = []
-    for n, name, token in members():
-        try:
-            send(text, url, token, (n, name))
-            log(f"팀원 발송 완료: {name}")
-        except Exception as e:  # 팀원 한 명의 문제로 다른 사람이 못 받으면 안 된다
-            failed.append(name)
-            log(f"::warning::팀원 {name}에게 보내지 못했습니다 ({str(e)[:150]})")
-    return failed

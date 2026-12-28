@@ -1,7 +1,13 @@
+import contextlib
 import datetime as dt
+import io
+import json
+import pathlib
+import tempfile
 import unittest
 from unittest import mock
 
+from briefing import __main__ as main
 from briefing import collect, kakao, rank, write
 
 
@@ -65,20 +71,55 @@ class Kakao(unittest.TestCase):
         self.assertLessEqual(len(m), 200)
         self.assertTrue(m.startswith("[12/28] 오늘의 AI 3가지"))
 
-    def test_member_failure_does_not_stop_others(self):
-        env = {"KAKAO_MEMBER_1": "가:t1", "KAKAO_MEMBER_3": "나:t3", "KAKAO_MEMBER_2": ""}
-        calls = []
-        def fake(text, url, refresh=None, slot=None):
-            calls.append(slot[1])
-            if refresh == "t1":
-                raise RuntimeError("만료")
-        with mock.patch.dict("os.environ", env), mock.patch.object(kakao, "send", fake):
-            failed = kakao.send_members("본문", "https://x", log=lambda *_: None)
-        self.assertEqual(calls, ["가", "나"])
-        self.assertEqual(failed, ["가"])
-
     def test_short_lines_untouched(self):
         self.assertIn("1. 짧아요.", kakao.message("2026-12-28", [{"line": "짧아요."}]))
+
+
+class Send(unittest.TestCase):
+    ENV = {"KAKAO_REFRESH_TOKEN": "t0", "KAKAO_MEMBER_1": "홍길동:t1", "KAKAO_MEMBER_2": "", "KAKAO_MEMBER_3": "김철수:t3"}
+
+    def run_send(self, folder, broken=(), clock="09:00", event="schedule"):
+        calls, out = [], io.StringIO()
+
+        def fake(text, url, refresh=None, slot=None):
+            if refresh in broken:
+                raise RuntimeError("만료")
+            calls.append(refresh)
+        at = dt.datetime.combine(dt.date(2026, 12, 29), dt.time.fromisoformat(clock), main.KST)
+        with mock.patch.dict("os.environ", {**self.ENV, "GITHUB_EVENT_NAME": event}), mock.patch.object(main, "DATA", folder), \
+                mock.patch.object(main, "now", lambda: at), mock.patch.object(kakao, "send", fake), contextlib.redirect_stdout(out):
+            try:
+                main.send("2026-12-29")
+            except SystemExit as e:
+                out.write(str(e))
+        self.assertNotIn("홍길동", out.getvalue())  # 로그는 누구나 볼 수 있다
+        return calls
+
+    def test_retry_only_failed_and_never_twice(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder = pathlib.Path(d)
+            (folder / "2026-12-29.json").write_text(json.dumps({"items": [{"line": "가"}], "origin": "auto"}))
+            self.assertEqual(self.run_send(folder, clock="07:30"), [])  # 이른 시각에는 보내지 않는다
+            self.assertEqual(self.run_send(folder, broken=("t1",)), [None, "t3"])
+            self.assertEqual(self.run_send(folder), ["t1"])
+            self.assertEqual(self.run_send(folder), [])
+            with mock.patch.object(main, "DATA", folder), mock.patch.dict("os.environ", {"FORCE": "true", "GEMINI_API_KEY": "x"}), \
+                    mock.patch.object(main, "collect", side_effect=AssertionError("다시 만들면 안 된다")), contextlib.redirect_stdout(io.StringIO()):
+                main.make("2026-12-29")
+
+    def test_old_log_format_counts_as_sent(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder = pathlib.Path(d)
+            (folder / "2026-12-29.json").write_text(json.dumps({"items": [{"line": "가"}]}))
+            (folder / "sent.json").write_text(json.dumps({"2026-12-29": "2026-12-29T09:00:00+09:00"}))
+            self.assertEqual(self.run_send(folder), [])
+
+    def test_wait(self):
+        for clock, expect in (("04:17", 3 * 3600), ("07:30", None), ("01:00", None)):
+            at = dt.datetime.combine(dt.date(2026, 12, 29), dt.time.fromisoformat(clock), main.KST)
+            with mock.patch.object(main, "now", lambda: at), mock.patch.object(main.time, "sleep") as z, contextlib.redirect_stdout(io.StringIO()):
+                main.wait("07:17")
+            self.assertEqual(z.call_args and z.call_args[0][0], expect)
 
 
 class Collect(unittest.TestCase):

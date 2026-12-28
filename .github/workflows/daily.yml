@@ -1,13 +1,21 @@
 name: 매일 AI 브리핑
 on:
-  schedule:
+  schedule:  # GitHub 예약은 몇 시간씩 늦기도 한다. 새벽부터 걸어 두고, 일찍 시작되면 07:17과 08:47까지 기다린다
+    - cron: "17 2 * * *"
+      timezone: "Asia/Seoul"
+    - cron: "17 3 * * *"
+      timezone: "Asia/Seoul"
+    - cron: "17 4 * * *"
+      timezone: "Asia/Seoul"
+    - cron: "17 5 * * *"
+      timezone: "Asia/Seoul"
+    - cron: "17 6 * * *"
+      timezone: "Asia/Seoul"
     - cron: "17 7 * * *"
       timezone: "Asia/Seoul"
-    - cron: "7 8 * * *"   # 7시에 AI가 혼잡해 실패했을 때를 위한 재시도
+    - cron: "17 8 * * *"
       timezone: "Asia/Seoul"
-    - cron: "47 8 * * *"
-      timezone: "Asia/Seoul"
-    - cron: "17 9 * * *"  # 8시 47분 예약이 빠졌을 때를 위한 예비. 이미 보냈으면 다시 보내지 않는다
+    - cron: "17 9 * * *"
       timezone: "Asia/Seoul"
   push:
     branches: [main]
@@ -27,17 +35,28 @@ on:
         type: string
         default: ""
 concurrency:
-  group: daily
+  group: ${{ github.event_name == 'schedule' && 'daily' || 'manual' }}  # 새벽에 기다리는 동안에도 수정한 화면은 바로 올라가게 한다
   cancel-in-progress: false
 permissions:
   contents: write
   pages: write
   id-token: write
 jobs:
-  make:
+  wait:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        if: github.event_name == 'schedule'
+      - name: 07:17까지 기다리기
+        if: github.event_name == 'schedule'
+        run: python3 -m briefing wait 07:17
+  make:
+    needs: wait
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
     outputs:
+      ready: ${{ steps.save.outputs.ready }}
       changed: ${{ steps.save.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
@@ -60,7 +79,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"
-          else git commit -m "소식 추가" && git push && echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          else git commit -m "소식 추가" && git pull -q --rebase && git push && echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          if [ -f "data/$(TZ=Asia/Seoul date +%F).json" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; fi
       - name: 웹페이지 묶기
         if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
         run: mkdir -p _site && cp -r site/. _site/ && cp -r data _site/data
@@ -79,13 +99,17 @@ jobs:
         uses: actions/deploy-pages@v5
   send:
     needs: [make, deploy]
-    if: ${{ !cancelled() && needs.make.result == 'success' && needs.deploy.result != 'failure' && (github.event.schedule == '47 8 * * *' || github.event.schedule == '17 9 * * *' || (inputs.send && !inputs.date)) }}
+    if: ${{ !cancelled() && needs.make.result == 'success' && needs.deploy.result != 'failure' && needs.make.outputs.ready == 'true' && (github.event_name == 'schedule' || (inputs.send && !inputs.date)) }}
     runs-on: ubuntu-latest
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v7
         with: { ref: main }
       - uses: actions/setup-python@v7
         with: { python-version: "3.13" }
+      - name: 08:47까지 기다리기
+        if: github.event_name == 'schedule'
+        run: python -m briefing wait 08:47 && git pull -q  # 기다리는 사이 손으로 보냈으면 그 기록을 반영한다
       - run: python -m briefing send
         env:
           KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
@@ -98,8 +122,9 @@ jobs:
           KAKAO_MEMBER_5: ${{ secrets.KAKAO_MEMBER_5 }}
           GH_PAT: ${{ secrets.GH_PAT }}
       - name: 발송 기록 저장
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || (git commit -m "발송 기록" && git push)
+          git diff --cached --quiet || (git commit -m "발송 기록" && git pull -q --rebase && git push)
