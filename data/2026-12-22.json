@@ -1,0 +1,351 @@
+{
+ "date": "2026-12-22",
+ "origin": "backfill",
+ "made_at": "2026-12-28T10:26:56+09:00",
+ "collected": 47,
+ "models": [
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.6-flash",
+  "gemini-helium"
+ ],
+ "status": {
+  "OpenAI": 5,
+  "Google AI": 0,
+  "Google DeepMind": 0,
+  "Hugging Face": 1,
+  "Simon Willison": 0,
+  "GeekNews": 0,
+  "TechCrunch": 1,
+  "The Verge": 0,
+  "Ars Technica": 2,
+  "AI타임스": 0,
+  "Anthropic": 4,
+  "Hacker News": 34,
+  "GitHub daily": "과거 날짜라 건너뜀",
+  "GitHub weekly": "과거 날짜라 건너뜀"
+ },
+ "items": [
+  {
+   "title": "앤트로픽, 더 똑똑해진 클로드 5.6 모델 2종 공개",
+   "line": "클로드 오퍼스 5.6과 소넷 5.6은 코딩과 3D 디자인 능력이 훨씬 뛰어난 AI 모델이에요.",
+   "what": "앤트로픽이 코딩과 분석, 디자인 능력이 대폭 향상된 클로드 오퍼스 5.6과 소넷 5.6을 공개했어요.",
+   "how": "클로드 웹사이트(claude.ai)에 접속하면 무료 플랜에서 새로운 기본 모델로 바로 써볼 수 있어요.",
+   "where": "일이나 공부 시 문서 분석과 디자인 작업에 활용할 수 있지만, 보안 위험 질문은 제한될 수 있어요.",
+   "quote_what": "We’re launching Opus 5.6 and Sonnet 5.6: two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.",
+   "quote_how": "We’ve made it the new default model on our Free plan on claude.ai , bringing near-frontier intelligence to all Claude accounts.",
+   "tags": [
+    "앤트로픽",
+    "Anthropic",
+    "클로드",
+    "Claude",
+    "클로드 오퍼스 5.6",
+    "Claude Opus 5.6",
+    "클로드 소넷 5.6",
+    "Claude Sonnet 5.6"
+   ],
+   "flow": [
+    {
+     "icon": "chat",
+     "label": "웹사이트 접속"
+    },
+    {
+     "icon": "doc",
+     "label": "질문 입력"
+    },
+    {
+     "icon": "img",
+     "label": "결과물 완성"
+    }
+   ],
+   "category": "LLM",
+   "reason": "Anthropic의 주력 모델 라인업인 Claude Opus 5.6과 Sonnet 5.6의 공식 출시 소식으로 업무·학습에 직결되는 핵심 업데이트입니다.",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "source": "Anthropic",
+   "sources": [
+    "Anthropic",
+    "Hacker News"
+   ],
+   "heat": 81,
+   "original_title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+   "retried": false
+  },
+  {
+   "title": "오픈소스 AI 연구 돕는 commontraces 공개",
+   "line": "commontraces로 AI 작업 기록을 공유해 오픈소스 개발을 도울 수 있어요.",
+   "what": "commontraces는 코딩 AI 작업 기록을 모아 오픈소스 인공지능 연구에 무료로 제공하는 프로젝트예요.",
+   "how": "이메일 없이 계정을 만든 뒤 컴퓨터에 전용 도구를 설치하고 공유할 기록을 선택해 올리면 돼요.",
+   "where": "AI의 코딩 학습 데이터를 늘리는 데 기여할 수 있지만 작업 기록이 공개되므로 주의가 필요해요.",
+   "quote_what": "commontraces is a crowdsourced collection of real coding agent traces. Contributors upload their agent traces under CC0 (public domain), after which any person or organization can download and use them for free.",
+   "quote_how": "Make an account . No email needed. Install the cli and log in",
+   "tags": [
+    "커몬트레이스",
+    "commontraces",
+    "오픈소스",
+    "Open Source",
+    "인공지능",
+    "AI"
+   ],
+   "flow": [
+    {
+     "icon": "doc",
+     "label": "기록 수집"
+    },
+    {
+     "icon": "code",
+     "label": "정보 삭제"
+    },
+    {
+     "icon": "ok",
+     "label": "무료 공개"
+    }
+   ],
+   "category": "오픈소스",
+   "reason": "오픈소스 LLM 연구 발전을 위해 에이전트 로그를 공유하는 커뮤니티 시도로, 해커뉴스에서 많은 개발자의 토론을 이끌고 있습니다.",
+   "url": "https://commontraces.org/",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 55,
+   "original_title": "Upload your agent logs to accelerate open-source LLM research",
+   "retried": false
+  },
+  {
+   "title": "오픈AI, 차세대 AI 협력 프로그램 보이지 공개",
+   "line": "오픈AI 보이지는 GPT-Ada 같은 차세대 AI를 활용해 복잡한 기술 문제를 풀어줘요.",
+   "what": "오픈AI가 기업과 연구 기관에 차세대 AI 기술을 제공하는 최신 프로그램이에요.",
+   "how": "참여를 원하는 기업이나 기관은 오픈AI에 직접 문의하여 신청할 수 있어요.",
+   "where": "칩 설계부터 게임 제작, 소프트웨어 개선 등 복잡한 전문 업무에 활용해요.",
+   "quote_what": "We’re introducing OpenAI Voyager, a new program that brings companies and research organizations closer to the AI frontier.",
+   "quote_how": "If your organization is interested in being part of OpenAI Voyager, please get in touch ⁠ .",
+   "tags": [
+    "오픈AI",
+    "OpenAI",
+    "보이지",
+    "Voyager",
+    "GPT-Ada",
+    "지피티 에이다"
+   ],
+   "flow": [
+    {
+     "icon": "chat",
+     "label": "참여 문의"
+    },
+    {
+     "icon": "chip",
+     "label": "GPT-Ada 활용"
+    },
+    {
+     "icon": "ok",
+     "label": "난제 해결"
+    }
+   ],
+   "category": "활용·이슈",
+   "reason": "OpenAI가 기업과 연구자에게 차세대 AI 역량 접근 권한을 제공하는 새 프로그램 Voyager를 발표해 후보 중 가장 높은 주목도를 기록했습니다.",
+   "url": "https://openai.com/index/voyager",
+   "source": "OpenAI",
+   "sources": [
+    "Hacker News",
+    "OpenAI"
+   ],
+   "heat": 92,
+   "original_title": "Introducing OpenAI Voyager",
+   "retried": false
+  }
+ ],
+ "blind": [
+  {
+   "text": "클로드 오푸스 5.6과 소넷 5.6이 나왔다는 소식",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "by": [
+    "ai",
+    "popular"
+   ]
+  },
+  {
+   "text": "연구를 돕기 위해 인공지능 기록을 올린다는 소식",
+   "url": "https://commontraces.org/",
+   "by": [
+    "ai"
+   ]
+  },
+  {
+   "text": "인공지능 기술에 접근하는 오픈에이아이 보이저를 내놓았다는 소식",
+   "url": "https://openai.com/index/voyager",
+   "by": [
+    "ai",
+    "popular"
+   ]
+  },
+  {
+   "text": "지피티 아다가 물리학자의 오래된 연구를 도왔다는 소식",
+   "url": "https://openai.com/index/gpt-ada-physics",
+   "by": [
+    "popular"
+   ]
+  }
+ ],
+ "popular": [
+  {
+   "title": "Introducing OpenAI Voyager",
+   "url": "https://openai.com/index/voyager",
+   "source": "OpenAI",
+   "sources": [
+    "Hacker News",
+    "OpenAI"
+   ],
+   "heat": 92,
+   "points": 650
+  },
+  {
+   "title": "GPT-Ada helps physicists make progress on decades-old problems",
+   "url": "https://openai.com/index/gpt-ada-physics",
+   "source": "OpenAI",
+   "sources": [
+    "Hacker News",
+    "OpenAI"
+   ],
+   "heat": 87,
+   "points": 363
+  },
+  {
+   "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "source": "Anthropic",
+   "sources": [
+    "Anthropic",
+    "Hacker News"
+   ],
+   "heat": 81,
+   "points": 177
+  }
+ ],
+ "candidates": [
+  {
+   "title": "Introducing OpenAI Voyager",
+   "url": "https://openai.com/index/voyager",
+   "source": "OpenAI",
+   "sources": [
+    "Hacker News",
+    "OpenAI"
+   ],
+   "heat": 92,
+   "points": 650
+  },
+  {
+   "title": "GPT-Ada helps physicists make progress on decades-old problems",
+   "url": "https://openai.com/index/gpt-ada-physics",
+   "source": "OpenAI",
+   "sources": [
+    "Hacker News",
+    "OpenAI"
+   ],
+   "heat": 87,
+   "points": 363
+  },
+  {
+   "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "source": "Anthropic",
+   "sources": [
+    "Anthropic",
+    "Hacker News"
+   ],
+   "heat": 81,
+   "points": 177
+  },
+  {
+   "title": "Updating Claude’s constitution",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "source": "Anthropic",
+   "sources": [
+    "Anthropic",
+    "Hacker News"
+   ],
+   "heat": 69,
+   "points": 38
+  },
+  {
+   "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+   "source": "OpenAI",
+   "sources": [
+    "Hacker News",
+    "OpenAI"
+   ],
+   "heat": 67,
+   "points": 28
+  },
+  {
+   "title": "Goodbye, Anthropic",
+   "url": "https://verne.sh/goodbye-anthropic/",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 60,
+   "points": 1796
+  },
+  {
+   "title": "Block Anthropic traffic from your websites",
+   "url": "https://github.com/LEXUGE/robotic",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 59,
+   "points": 1663
+  },
+  {
+   "title": "Upload your agent logs to accelerate open-source LLM research",
+   "url": "https://commontraces.org/",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 55,
+   "points": 947
+  },
+  {
+   "title": "I hope Anthropic don’t bring an end to our luck",
+   "url": "https://simmsreeve.com/blog/lucky/",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 55,
+   "points": 921
+  },
+  {
+   "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+   "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+   "source": "TechCrunch",
+   "sources": [
+    "TechCrunch"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "When AI can outthink us, what still makes humans special?",
+   "url": "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/",
+   "source": "Ars Technica",
+   "sources": [
+    "Ars Technica"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "“The answer is no”: What comes next after Americans voted against data centers?",
+   "url": "https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/",
+   "source": "Ars Technica",
+   "sources": [
+    "Ars Technica"
+   ],
+   "heat": 0,
+   "points": 0
+  }
+ ]
+}
