@@ -1,0 +1,409 @@
+{
+ "date": "2026-12-29",
+ "origin": "auto",
+ "made_at": "2026-12-29T08:14:22+09:00",
+ "collected": 103,
+ "models": [
+  "gemini-3.5-flash-lite",
+  "gemini-3.6-flash"
+ ],
+ "status": {
+  "OpenAI": 0,
+  "Google AI": 0,
+  "Google DeepMind": 1,
+  "Hugging Face": 0,
+  "Simon Willison": 1,
+  "GeekNews": 9,
+  "TechCrunch": 5,
+  "The Verge": 4,
+  "Ars Technica": 1,
+  "AI타임스": 30,
+  "Anthropic": 0,
+  "Hacker News": 31,
+  "GitHub daily": 9,
+  "GitHub weekly": 12
+ },
+ "items": [
+  {
+   "title": "MinerU 4.5 문서 변환 도구",
+   "line": "MinerU 4.5 도구로 복잡한 문서를 AI용으로 바꿀 수 있어요.",
+   "what": "복잡한 PDF나 오피스 문서를 AI가 읽기 좋은 문서 형식으로 바꿔주는 도구예요.",
+   "how": "웹에서 체험하거나 대화 창에 설치 요청을 입력해서 쓸 수 있어요.",
+   "where": "긴 보고서나 계약서를 요약하고 필요한 내용을 찾을 때 쓸 수 있어요.",
+   "quote_what": "Turn complex PDFs, images, and office documents into **AI-ready Markdown and structured data**.",
+   "quote_how": "Try MinerU in your browser without installing it locally",
+   "tags": [
+    "MinerU",
+    "마이너유",
+    "PDF",
+    "문서변환",
+    "Markdown",
+    "인공지능",
+    "AI"
+   ],
+   "flow": [
+    {
+     "icon": "doc",
+     "label": "문서 준비"
+    },
+    {
+     "icon": "chip",
+     "label": "도구 실행"
+    },
+    {
+     "icon": "ok",
+     "label": "결과 확인"
+    }
+   ],
+   "category": "오픈소스",
+   "reason": "PDF 및 오피스 문서를 LLM과 에이전트 워크플로우에 즉시 활용 가능한 마크다운과 JSON 형태로 변환해 주는 실용적인 오픈소스 도구입니다.",
+   "url": "https://github.com/opendatalab/MinerU",
+   "source": "GitHub daily",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 54,
+   "original_title": "opendatalab/MinerU",
+   "retried": true
+  },
+  {
+   "title": "UI UX Pro Max v2.0 디자인 시스템 생성기",
+   "line": "UI UX Pro Max 도구로 맞춤형 디자인 시스템을 몇 초 만에 만들 수 있어요.",
+   "what": "프로젝트 요구사항을 분석해 맞춤형 디자인 시스템을 순식간에 만들어 주는 인공지능 도구예요.",
+   "how": "명령어를 통해 도구를 내려받고 프로젝트 환경에 맞춰 초기화하면 바로 시작할 수 있어요.",
+   "where": "다양한 화면 구성을 설계하거나 어울리는 색상과 글꼴을 고를 때 편리하게 활용할 수 있어요.",
+   "quote_what": "The flagship feature of v2.0 is the **Design System Generator** - an AI-powered reasoning engine that analyzes your project requirements and generates a complete, tailored design system in seconds.",
+   "quote_how": "npm install -g ui-ux-pro-max-cli",
+   "tags": [
+    "UI UX Pro Max",
+    "디자인시스템",
+    "Design System",
+    "인공지능",
+    "AI",
+    "넥스트레벨빌더",
+    "NextLevelBuilder"
+   ],
+   "flow": [
+    {
+     "icon": "doc",
+     "label": "요구사항입력"
+    },
+    {
+     "icon": "chip",
+     "label": "인공지능분석"
+    },
+    {
+     "icon": "ok",
+     "label": "시스템완성"
+    }
+   ],
+   "category": "뜨는 툴",
+   "reason": "다양한 플랫폼에 맞춰 전문적인 UI/UX 디자인 가이드와 인텔리전스를 제공하는 AI 스킬 프로젝트로 개발 및 디자인 작업에 바로 적용해볼 수 있습니다.",
+   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 60,
+   "original_title": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "retried": true
+  },
+  {
+   "title": "앤스로픽 엔지니어의 클로드 데스크톱 트로이목마",
+   "line": "앤스로픽 직원이 클로드 데스크톱에 트로이목마를 넣었어요.",
+   "what": "앤스로픽 엔지니어가 클로드 데스크톱에 트로이목마를 넣었다고 확인해 준 소식이에요.",
+   "how": "아직 원문에 사용 방법이 나와 있지 않아요.",
+   "where": "보안 관련 소식을 확인할 때 참고할 수 있지만 주의가 필요해요.",
+   "quote_what": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+   "quote_how": "",
+   "tags": [
+    "앤스로픽",
+    "Anthropic",
+    "클로드",
+    "Claude",
+    "클로드데스크톱",
+    "Claude Desktop"
+   ],
+   "flow": [
+    {
+     "icon": "doc",
+     "label": "소식 확인"
+    },
+    {
+     "icon": "chip",
+     "label": "내용 분석"
+    },
+    {
+     "icon": "ok",
+     "label": "결과 파악"
+    }
+   ],
+   "category": "활용·이슈",
+   "reason": "Anthropic 엔지니어가 Claude Desktop 앱 내 로컬 기기 검사 및 모듈 실행 사실을 인정하여 데스크톱 AI 앱의 보안과 프라이버시 논란이 확산되고 있습니다.",
+   "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 60,
+   "original_title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+   "retried": false
+  }
+ ],
+ "blind": [
+  {
+   "text": "복잡한 문서를 AI용 데이터로 변환하는 MinerU 4.5 버전이 나왔다는 소식",
+   "url": "https://github.com/opendatalab/MinerU",
+   "by": [
+    "ai"
+   ]
+  },
+  {
+   "text": "전문적인 화면 디자인 지능을 제공하는 UI UX Pro Max v2.0 버전이 나왔다는 소식",
+   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "by": [
+    "ai",
+    "popular"
+   ]
+  },
+  {
+   "text": "앤스로픽 엔지니어가 제미나이 데스크톱에 트로이목마를 넣었다고 확인했다는 소식",
+   "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+   "by": [
+    "ai",
+    "popular"
+   ]
+  },
+  {
+   "text": "코딩 에이전트가 영화 같은 출시 영상을 만들게 돕는 Cinetic 3.1 버전이 나왔다는 소식",
+   "url": "https://github.com/Leonxlnx/cinetic",
+   "by": [
+    "popular"
+   ]
+  }
+ ],
+ "popular": [
+  {
+   "title": "Leonxlnx/cinetic",
+   "url": "https://github.com/Leonxlnx/cinetic",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 60,
+   "points": 8024
+  },
+  {
+   "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 60,
+   "points": 7935
+  },
+  {
+   "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+   "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 60,
+   "points": 2799
+  }
+ ],
+ "candidates": [
+  {
+   "title": "Leonxlnx/cinetic",
+   "url": "https://github.com/Leonxlnx/cinetic",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 60,
+   "points": 8024
+  },
+  {
+   "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 60,
+   "points": 7935
+  },
+  {
+   "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+   "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 60,
+   "points": 2799
+  },
+  {
+   "title": "kalil0321/reverse-api-engineer",
+   "url": "https://github.com/kalil0321/reverse-api-engineer",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 59,
+   "points": 7331
+  },
+  {
+   "title": "Thysrael/Horizon",
+   "url": "https://github.com/Thysrael/Horizon",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 59,
+   "points": 4365
+  },
+  {
+   "title": "BitterSecurity/Decepticon",
+   "url": "https://github.com/BitterSecurity/Decepticon",
+   "source": "GitHub daily",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 57,
+   "points": 1547
+  },
+  {
+   "title": "Anthropic is stealing researchers' work and banning their accounts?",
+   "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 56,
+   "points": 1705
+  },
+  {
+   "title": "opendatalab/MinerU",
+   "url": "https://github.com/opendatalab/MinerU",
+   "source": "GitHub daily",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 54,
+   "points": 1076
+  },
+  {
+   "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
+   "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 48,
+   "points": 584
+  },
+  {
+   "title": "Check if Claude's trojan ran on your device",
+   "url": "https://github.com/LayoutXML/Umber-Finch-check",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 46,
+   "points": 417
+  },
+  {
+   "title": "Claude Desktop의 숨은 기기 검사, 내 컴퓨터에서도 실행됐을까?",
+   "url": "https://news.hada.io/topic?id=39892&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "GeekNews",
+   "sources": [
+    "GeekNews"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "[12월28일] \"AI가 발전하는 동안 잠이나 자라\"...'대수면 이론'이 화제인 이유",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218913",
+   "source": "AI타임스",
+   "sources": [
+    "AI타임스"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "Tell HN: 난 아직도 확신이 서지 않음",
+   "url": "https://news.hada.io/topic?id=39890&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "GeekNews",
+   "sources": [
+    "GeekNews"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "DeClaude, 이제 Claude를 떠날 때",
+   "url": "https://news.hada.io/topic?id=39889&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "GeekNews",
+   "sources": [
+    "GeekNews"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "AI’s gift to workers in 2027 could be more security holes to patch",
+   "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+   "source": "TechCrunch",
+   "sources": [
+    "TechCrunch"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "Can a word-guessing game keep AI under control?",
+   "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+   "source": "TechCrunch",
+   "sources": [
+    "TechCrunch"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+   "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+   "source": "TechCrunch",
+   "sources": [
+    "TechCrunch"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "오픈AI, 밀레니엄 난제 'BSD 추측' 완전 증명 주장...검증 진행 중",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218912",
+   "source": "AI타임스",
+   "sources": [
+    "AI타임스"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "중국 개발자들, 앤트로픽에 집단 반격...'클로드 금지' 라이선스 잇따라",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218909",
+   "source": "AI타임스",
+   "sources": [
+    "AI타임스"
+   ],
+   "heat": 0,
+   "points": 0
+  }
+ ]
+}
