@@ -100,6 +100,7 @@ class Send(unittest.TestCase):
             folder = pathlib.Path(d)
             (folder / "2026-12-29.json").write_text(json.dumps({"items": [{"line": "가"}], "origin": "auto"}))
             self.assertEqual(self.run_send(folder, clock="07:30"), [])  # 이른 시각에는 보내지 않는다
+            self.assertEqual(self.run_send(folder, clock="19:30"), [])  # 다음 날을 위한 저녁 예약에서도 보내지 않는다
             self.assertEqual(self.run_send(folder, broken=("t1",)), [None, "t3"])
             self.assertEqual(self.run_send(folder), ["t1"])
             self.assertEqual(self.run_send(folder), [])

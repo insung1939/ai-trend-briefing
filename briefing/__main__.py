@@ -54,8 +54,8 @@ def wait(clock):
 
 def make_with_retry(day):
     """예약 실행에서 AI가 혼잡하면 8시 40분까지 10분마다 다시 해본다."""
-    if scheduled() and now().time() < dt.time(5):
-        print("아직 새벽이라 만들지 않습니다")
+    if scheduled() and not dt.time(5) <= now().time() < dt.time(18):  # 저녁 예약은 다음 날 아침을 위한 것이다
+        print("아침이 아니라 만들지 않습니다")
         return
     make(day)
     while scheduled() and not (DATA / f"{day}.json").exists() and now().time() < dt.time(8, 45):
@@ -113,8 +113,8 @@ def send(day):
     if not os.environ.get("KAKAO_REFRESH_TOKEN"):
         print("::notice::카카오 설정이 아직 없어 보내지 않았습니다")
         return
-    if scheduled() and now().time() < dt.time(8):
-        print("아직 이른 시각이라 보내지 않습니다")
+    if scheduled() and not dt.time(8) <= now().time() < dt.time(18):
+        print("아침이 아니라 보내지 않습니다")
         return
     if not path.exists():
         sys.exit(f"{day} 소식이 없어 보내지 못했습니다")

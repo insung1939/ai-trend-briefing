@@ -162,8 +162,16 @@ def make_three(cands, log=print):
     return done
 
 
-LINE_SYSTEM = f"""각 소식이 무엇인지 한국어 한 줄(40자 이내)로 적는다. Gemini는 "제미나이"로 쓴다. 개발 용어는 쉬운 말로 풀고 "~하는 도구", "~했다는 소식"처럼 자연스럽게 끝낸다. 모두 같은 말투로, 좋고 나쁨을 평가하지 않고 사실만 쓴다. 입력 순서와 id를 그대로 지킨다. {SAFE}"""
+LINE_SYSTEM = f"""각 소식이 무엇인지 한국어 한 줄(40자 이내)로 적는다. Gemini는 "제미나이"로 쓴다. 개발 용어는 쉬운 말로 풀고 "~하는 도구", "~했다는 소식"처럼 자연스럽게 끝낸다. 모두 같은 말투로, 좋고 나쁨을 평가하지 않고 사실만 쓴다. text(원문 앞부분)에 있는 내용만 쓰고, 조사·분석 글을 출시 소식으로 쓰지 않는다. 입력 순서와 id를 그대로 지킨다. {SAFE}"""
 LINE_SCHEMA = obj(lines={"type": "array", "items": obj(id={"type": "integer"}, text=S)})
+
+
+def excerpt(item):
+    """비교용 한 줄의 근거. 제목만 보고 짐작하지 않게 원문 앞부분을 준다."""
+    try:
+        return source_text(item)[:2000]
+    except (ValueError, OSError):
+        return item["desc"][:300]
 
 
 def blind(three, popular, cands):
@@ -173,7 +181,7 @@ def blind(three, popular, cands):
     for who, items in (("ai", three), ("popular", popular)):
         for x in items:
             rows.setdefault(x["url"], []).append(who)
-    ask = [dict(id=n, title=src[u]["title"], desc=src[u]["desc"][:300]) for n, u in enumerate(rows)]
+    ask = [dict(id=n, title=src[u]["title"], text=excerpt(src[u])) for n, u in enumerate(rows)]
     lines = {x["id"]: x["text"] for x in llm.ask(LINE_SYSTEM, json.dumps(ask, ensure_ascii=False), LINE_SCHEMA)["lines"]}
     if set(lines) != set(range(len(rows))):
         raise llm.LLMError("비교용 문장의 개수가 맞지 않습니다")
