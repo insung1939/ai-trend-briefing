@@ -33,7 +33,7 @@ on:
       timezone: "Asia/Seoul"
   push:
     branches: [main]
-    paths: ["site/**", "data/**"]
+    paths: ["site/**", "data/**", "4_*/*.md"]
   workflow_dispatch:
     inputs:
       send:
@@ -97,7 +97,9 @@ jobs:
           if [ -f "data/$(TZ=Asia/Seoul date +%F).json" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; fi
       - name: 웹페이지 묶기
         if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
-        run: mkdir -p _site && cp -r site/. _site/ && cp -r data _site/data
+        run: |
+          mkdir -p _site && cp -r site/. _site/ && cp -r data _site/data
+          cp 4_*/발표대본.md _site/deck/script.md && cp 4_*/예상질문.md _site/deck/qa.md || echo "발표자 화면용 대본을 복사하지 못했습니다"
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
   deploy:  # 새 소식이 없는 예약 실행은 배포를 건너뛴다

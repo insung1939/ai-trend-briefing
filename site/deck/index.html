@@ -21,14 +21,15 @@
     <tr data-in="1"><th>생기는 일</th><td>대화를 못 따라가고<br>나중에 혼자 찾아봄</td><td>쓸 일 없는 소식에<br>시간을 씀</td></tr>
     <tr data-in="2"><th>건당 비용 <small>가정</small></th><td><strong id="miss"></strong>분</td><td><strong id="read"></strong>분</td></tr>
   </table>
+  <label class="dial" data-in="3"><span>하루에 <b id="dial-n"></b>건 읽으면</span><input type="range" id="dial" min="3" max="87" value="87" aria-label="하루에 읽는 소식 수"><strong id="dial-t"></strong></label>
   <p class="sum" data-in="3"><span class="src">1회 수업</span>놓치는 쪽이 비싸다. 그렇다고 하루 <b data-n="collected">87</b>건을 다 읽을 수는 없다.</p>
 </section>
 
 <section class="slide" data-title="데이터 정의">
   <p class="kick">2. 데이터 정의</p><h2>하루 <span data-n="collected">87</span>건을 넣고 3건을 꺼낸다</h2>
   <div class="g3 def">
-    <div data-in="1"><p>입력</p><strong data-n="collected">87</strong><b>공개 출처 13곳의 새 소식</b><small><span data-day></span> 수집, 최근 36시간</small></div>
-    <div class="hot" data-in="2"><p>출력</p><strong>3</strong><b>카톡 세 줄과 짧은 설명</b><small>이게 뭐야, 어떻게 써, 어디에 써</small></div>
+    <div data-in="1" data-open="collect" role="button" tabindex="0"><p>입력</p><strong data-n="collected" data-count>87</strong><b>공개 출처 13곳의 새 소식</b><small><span data-day></span> 수집, 최근 36시간</small></div>
+    <div class="hot" data-in="2" data-open="write" role="button" tabindex="0"><p>출력</p><strong>3</strong><b>카톡 세 줄과 짧은 설명</b><small>이게 뭐야, 어떻게 써, 어디에 써</small></div>
     <div data-in="3"><p>정답 기준</p><strong class="word">네 / 아니요</strong><b>써보거나 말할 만한가</b><small>읽은 사람이 직접 표시</small></div>
   </div>
   <p class="sum" data-in="3">사내 자료는 쓰지 않았다. 공개된 뉴스만 외부 AI에 넣었다.</p>
@@ -36,8 +37,8 @@
 
 <section class="slide" data-title="AI 적용">
   <p class="kick">3. AI 적용과 수업 원리</p><h2>AI에는 고르기, 요약, 검수를 맡겼다</h2>
-  <ol class="pipe"><li>수집</li><li>화제성 점수</li><li class="ai">3개 고르기</li><li class="ai">원문 요약</li><li class="ai">검수</li><li>카톡 발송</li></ol>
-  <p class="legend"><i></i> AI <span>고르는 순서: 새 모델, 쓸 만한 오픈소스, 새 개념, 큰 이슈</span></p>
+  <ol class="pipe"><li><button data-open="collect">수집</button></li><li><button data-open="score">화제성 점수</button></li><li class="ai"><button data-open="pick">3개 고르기</button></li><li class="ai"><button data-open="write">원문 요약</button></li><li class="ai"><button data-open="check">검수</button></li><li><button data-open="send">카톡 발송</button></li></ol>
+  <p class="legend"><i></i> AI <span>고르는 순서: 새 모델, 쓸 만한 오픈소스, 새 개념, 큰 이슈</span><span class="tap">단계를 누르면 그날 기록이 열린다</span></p>
   <div class="case">
     <div data-in="1"><small>원문</small><p>“학습하는 데 <b>20일이면</b> 충분하다”</p></div>
     <div data-in="2"><small>AI가 쓴 첫 제목</small><p>“학습 <b class="x">20일 단축</b>”</p></div>
@@ -47,24 +48,26 @@
 </section>
 
 <section class="slide demo" data-title="시연">
-  <div><p class="kick">시연</p><h2>오늘 받은 소식</h2><p class="sub">카톡 → 설명 → 원문 → 지난 소식 검색</p>
-  <img src="qr.svg" alt="서비스 주소 QR 코드"><p class="url">insung1939.github.io/ai-trend-briefing</p></div>
+  <div><p class="kick">시연</p><h2>카톡에서<br>원문까지</h2><p class="sub">카톡 → 설명 → 원문<br>→ 지난 소식 검색</p>
+  <img class="qr" src="qr.svg" alt="서비스 주소 QR 코드"><p class="url">insung1939.github.io<br>/ai-trend-briefing</p></div>
+  <figure><img src="kakao.png" alt="12월 29일 오전 9시 1분에 받은 카카오톡 메시지"><figcaption>12월 29일 오전 9:01 실제로 받은 카톡</figcaption></figure>
   <div class="phone"><iframe title="AI 트렌드 브리핑" data-src="../"></iframe></div>
 </section>
 
-<section class="slide" data-title="검증 근거와 한계">
+<section class="slide" id="blind" data-title="검증 근거와 한계">
   <p class="kick">4. <span id="stage-name"></span></p><h2>AI 없이 인기순으로 뽑은 3개와 비교한다</h2>
+  <div class="ballot"><p>누가 골랐는지 가렸습니다. <b>써보거나 남에게 말할 만한</b> 소식은?</p><div id="ballot"></div></div>
   <div class="g2 vs">
-    <div data-in="1"><h3>인기순 <small>기준선</small></h3><ol data-pop></ol><p class="score">“네”라고 답한 소식 <b id="r-pop"></b></p></div>
-    <div class="hot" data-in="2"><h3>AI 선별</h3><ol data-ai></ol><p class="score">“네”라고 답한 소식 <b id="r-ai"></b></p></div>
+    <div data-in="1"><h3>인기순 <small>기준선</small></h3><ol data-pop></ol><p class="score"><span id="l-pop">“네”라고 답한 소식</span> <b id="r-pop"></b></p></div>
+    <div class="hot" data-in="1"><h3>AI 선별</h3><ol data-ai></ol><p class="score"><span id="l-ai">“네”라고 답한 소식</span> <b id="r-ai"></b></p></div>
   </div>
-  <p class="sum" data-in="3"><span class="src">3회 수업</span>기준선부터 정한다. 평가한 사람이 적고 기간이 짧은 것이 한계다.</p>
+  <p class="sum" data-in="2"><span class="src">1회 수업</span>현재 방식과 비교할 지표를 정한다. 평가한 사람이 적고 기간이 짧은 것이 한계다.</p>
 </section>
 
 <section class="slide" data-title="기대효과와 활용 조건">
   <p class="kick">5. 기대효과와 활용 조건</p><h2>인기순보다 낫지 않으면 AI를 뺀다</h2>
   <div class="end">
-    <div class="hot"><p>한 달에 아끼는 시간</p><strong id="hours">9</strong><span>시간</span><small id="calc"></small></div>
+    <div class="hot"><p>한 달에 아끼는 시간</p><strong id="hours">9</strong><span>시간</span><small id="calc"></small><input type="range" id="before" min="5" max="60" step="5" aria-label="하루에 소식 찾는 시간(분)"></div>
     <table>
       <tr data-in="1"><th>도입</th><td>AI 선별이 인기순보다 유용할 때</td></tr>
       <tr data-in="2"><th>승인</th><td>직접 로그인하고 동의한 팀원에게만 발송</td></tr>
@@ -73,6 +76,7 @@
   </div>
 </section>
 
-<div id="bar"></div><p id="pos"></p>
+<div id="pop" hidden role="dialog" aria-modal="true"><div><button id="pop-x" aria-label="닫기">닫기</button><h3 id="pop-h"></h3><div id="pop-b"></div></div></div>
+<div id="dots"></div><div id="bar"></div><p id="pos"></p>
 </main>
 <script src="deck.js"></script></body></html>

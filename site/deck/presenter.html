@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>발표자 화면</title>
+<style>
+*{box-sizing:border-box;margin:0}body{height:100vh;display:grid;grid-template:auto 1fr/1fr 400px;background:#191919;color:#f3f3f1;font:18px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+header{grid-column:1/-1;display:flex;align-items:center;gap:24px;padding:12px 28px;border-bottom:1px solid #3a3a38}#pos{font-size:26px;font-weight:800}#pace{margin-left:auto;color:#b4b4b0}#pace.late{color:#ff8a70}#timer{font:800 40px ui-monospace,Menlo,monospace}#timer.warn{color:#fee500}#timer.over{color:#ff8a70}
+main{overflow:auto;padding:24px 36px 40vh}h1{font-size:28px;margin-bottom:14px}.seg{font-size:26px;line-height:1.6;padding:12px 18px;border-radius:12px;color:#8f8f8a;margin-bottom:6px;white-space:pre-line}.seg:empty{display:none}.seg.now{color:#fff;background:#333330;box-shadow:inset 5px 0 #fee500}
+aside{border-left:1px solid #3a3a38;padding:18px;overflow:auto}.pv{width:364px;height:205px;overflow:hidden;border-radius:10px;background:#000}.pv iframe{width:1280px;height:720px;border:0;transform:scale(.2844);transform-origin:0 0;pointer-events:none}
+#plan{margin-top:16px;font-size:16px;color:#b4b4b0}#plan div{display:flex;justify-content:space-between;padding:2px 8px;border-radius:6px}#plan .now{background:#fee500;color:#191919;font-weight:700}.b{display:flex;gap:8px;margin-top:14px}button{flex:1;font:inherit;font-weight:700;padding:10px;border:0;border-radius:10px;background:#3a3a38;color:#fff;cursor:pointer}#next{background:#fee500;color:#191919}aside p{font-size:15px;color:#b4b4b0;margin-top:14px}
+#qa{display:none;white-space:pre-line;font-size:21px}body.qa #qa{display:block}body.qa #script{display:none}
+</style></head><body>
+<header><div id="pos">발표 창에서 P를 눌러 여세요</div><div id="pace"></div><div id="timer">00:00</div></header>
+<main><div id="script"></div><div id="qa"></div></main>
+<aside><div class="pv"><iframe id="pv" title="지금 화면" tabindex="-1"></iframe></div><div class="b"><button id="prev">이전</button><button id="next">다음</button></div><div id="plan"></div><p>→ ← 넘기기 · T 시계 다시 시작 · Q 예상 질문</p></aside>
+<script>
+const $ = (s) => document.querySelector(s), esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+const mm = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`, sec = (t) => t.split(":").reduce((a, b) => a * 60 + +b, 0);
+const bus = new BroadcastChannel("ai-briefing-deck"), send = (cmd) => bus.postMessage({ cmd });
+let notes = [], st = null, t0 = null;
+$("#pv").src = "index.html?" + new URLSearchParams([...new URLSearchParams(location.search), ["preview", ""]]);
+$("#pv").onload = () => st && $("#pv").contentWindow.deckGo(st.n, st.step);
+function draw() {
+  if (!st) return;
+  const s = notes[st.n];
+  $("#pos").textContent = `${st.n + 1} / ${st.total}`;
+  $("#pv").contentWindow?.deckGo?.(st.n, st.step);
+  if (!s) return;
+  $("#script").innerHTML = `<h1>${esc(s.title)}</h1>` + s.segs.map((t, i) => `<div class="seg ${i === Math.min(st.step, s.segs.length - 1) ? "now" : ""}">${esc(t)}</div>`).join("");
+  $(".seg.now")?.scrollIntoView({ block: "center" });
+  $("#plan").innerHTML = notes.map((x, i) => `<div class="${i === st.n ? "now" : ""}"><span>${i + 1}. ${esc(x.title)}</span><span>~${mm(x.end)}</span></div>`).join("");
+}
+function tick() {
+  if (!t0) return;
+  const s = Math.floor((Date.now() - t0) / 1000), end = notes[st?.n]?.end;
+  $("#timer").textContent = mm(s); $("#timer").className = s >= 600 ? "over" : s >= 540 ? "warn" : "";
+  if (end) { $("#pace").textContent = s > end ? `${s - end}초 늦음` : `이 장은 ${mm(end)}까지`; $("#pace").className = s > end ? "late" : ""; }
+}
+bus.onmessage = (e) => { if (!("n" in e.data)) return; const first = !st; st = e.data; if (!first && !t0) t0 = Date.now(); draw(); tick(); };  // 첫 장을 넘기면 시계가 시작된다. 바로 시작하려면 T
+$("#prev").onclick = (e) => { send("prev"); e.target.blur(); }; $("#next").onclick = (e) => { send("next"); e.target.blur(); };
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); send("next"); }
+  else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); send("prev"); }
+  else if (e.key.toLowerCase() === "t") { t0 = Date.now(); tick(); }
+  else if (e.key.toLowerCase() === "q") document.body.classList.toggle("qa");
+});
+setInterval(tick, 500);
+const read = (f) => fetch(f, { cache: "no-cache" }).then((r) => { if (!r.ok) throw f; return r.text(); });
+read("script.md").then((md) => {
+  const ends = [...md.matchAll(/^\| (\d) \|.*\| (\d+:\d+) \| (\d+:\d+) \|$/gm)].map((m) => sec(m[3]));
+  notes = md.split(/^---$/m)[0].split(/^## (?=\d\. )/m).slice(1).map((x, i) => { const [t, ...b] = x.split("\n"); return { title: t.replace(/^\d\. /, ""), end: ends[i], segs: b.join("\n").trim().split(/\s*\[클릭\]\s*/) }; });
+  draw(); send("hello");
+}).catch(() => { $("#script").textContent = "대본을 불러오지 못했습니다"; send("hello"); });
+read("qa.md").then((t) => ($("#qa").innerHTML = esc(t.replace(/^#.*\n/, "")))).catch(() => {});
+</script></body></html>
