@@ -1,0 +1,437 @@
+{
+ "date": "2026-12-30",
+ "origin": "auto",
+ "made_at": "2026-12-30T07:22:44+09:00",
+ "collected": 123,
+ "models": [
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.6-flash",
+  "gemini-helium"
+ ],
+ "status": {
+  "OpenAI": 0,
+  "Google AI": 2,
+  "Google DeepMind": 0,
+  "Hugging Face": 0,
+  "Simon Willison": 1,
+  "GeekNews": 9,
+  "TechCrunch": 5,
+  "The Verge": 8,
+  "Ars Technica": 1,
+  "AI타임스": 36,
+  "Anthropic": 0,
+  "Hacker News": 38,
+  "GitHub daily": 10,
+  "GitHub weekly": 13
+ },
+ "items": [
+  {
+   "title": "Marlin-4B, 2.6 GB로 미스트랄 앞서",
+   "line": "2.6 GB Marlin-4B는 더 큰 미스트랄보다 점수가 높고 빨라요.",
+   "what": "2.6 GB 크기로 6개 시험 평균 66.0%를 기록한 AI 모델이에요.",
+   "how": "허깅페이스 웹 체험 페이지나 무료 구글 코랩에서 바로 실행해 볼 수 있어요.",
+   "where": "일상 질문이나 공부·업무 초안 작성에 가볍게 쓰고, 더 높은 정확도가 필요할 땐 큰 모델과 비교해요.",
+   "quote_what": "Marlin-4B (2.6 GB, trained on Qwen3.5-4B, 256K context):** 66.0% 6-exam average at 114.9 tok/s on Apple M4 Max",
+   "quote_how": "You can also test `Marlin-4B` in your browser via the [Hugging Face Space](https://huggingface.co/spaces/SimeronAI/Marlin-4B-Demo), run it at 60 tok/s on a free T4 GPU in [Google Colab]",
+   "tags": [
+    "마린-4B",
+    "Marlin-4B",
+    "시메론",
+    "SimeronAI",
+    "미스트랄",
+    "Mistral",
+    "젬마",
+    "Gemma"
+   ],
+   "flow": [
+    {
+     "icon": "chat",
+     "label": "질문 입력"
+    },
+    {
+     "icon": "chip",
+     "label": "기억에 저장"
+    },
+    {
+     "icon": "ok",
+     "label": "빠르게 답변"
+    }
+   ],
+   "category": "LLM",
+   "reason": "2.6GB 크기와 115T/s 속도로 Mistral 24B와 Gemma 12B를 앞선다는 새 경량 LLM으로, 커뮤니티 화제성이 높고 직접 활용하기 좋은 모델이다.",
+   "url": "https://github.com/simeronAI/marlin",
+   "source": "Hacker News",
+   "sources": [
+    "GeekNews",
+    "Hacker News"
+   ],
+   "heat": 67,
+   "original_title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+   "retried": false
+  },
+  {
+   "title": "엔비디아 NOCA로 안전하게 AI 작업을 제어해요",
+   "line": "엔비디아 NOCA는 격리된 환경에서 안전하게 컴퓨터를 제어하는 AI 도구예요.",
+   "what": "엔비디아 NOCA는 AI가 웹과 앱, 터미널을 안전하게 다루도록 돕는 실험 도구예요.",
+   "how": "빠른 시작 안내서를 따라 NOCA를 설치하고 첫 과제를 실행해 결과를 확인해요.",
+   "where": "기차표 예약이나 3D 작업 등 복잡한 컴퓨터 제어를 AI에 안전하게 맡길 때 써요.",
+   "quote_what": "NOCA is an experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals.",
+   "quote_how": "Start with the [quickstart](hosted_docs/docs/quickstart/index.mdx) to set up NOCA, run your first task, and inspect its answer and recorded actions.",
+   "tags": [
+    "엔비디아",
+    "NVIDIA",
+    "NOCA",
+    "노카",
+    "AI 에이전트"
+   ],
+   "flow": [
+    {
+     "icon": "lap",
+     "label": "NOCA 설정"
+    },
+    {
+     "icon": "code",
+     "label": "과제 실행"
+    },
+    {
+     "icon": "ok",
+     "label": "결과 확인"
+    }
+   ],
+   "category": "오픈소스",
+   "reason": "NVIDIA가 공개한 오픈소스 컴퓨터 사용 에이전트 및 CLI로, 격리된 환경에서 데스크톱·브라우저·터미널 워크플로를 자동화할 수 있다.",
+   "url": "https://github.com/NVIDIA/NOCA",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 59,
+   "original_title": "NVIDIA/NOCA",
+   "retried": true
+  },
+  {
+   "title": "앤스로픽 클로드, 기기 몰래 검사 기능 삭제",
+   "line": "앤스로픽이 기기 정보를 몰래 모으던 클로드의 엄버 핀치 코드를 삭제했어요.",
+   "what": "앤스로픽이 클로드 앱에서 기기 정보를 몰래 수집하던 엄버 핀치 코드를 삭제했어요.",
+   "how": "클로드 데스크톱 앱을 최신 버전으로 업데이트하면 관련 코드를 지울 수 있어요.",
+   "where": "일상과 업무에서 클로드 앱을 사용할 때 기기 정보 수집에 관한 불안을 덜 수 있어요.",
+   "quote_what": "The undocumented “Umber Finch” module was collecting information about users’ computers without clear notice.",
+   "quote_how": "Users can also remove any inactive code by updating to the latest version of the Claude Desktop app.",
+   "tags": [
+    "앤스로픽",
+    "Anthropic",
+    "클로드",
+    "Claude",
+    "엄버 핀치",
+    "Umber Finch"
+   ],
+   "flow": [
+    {
+     "icon": "find",
+     "label": "무단수집 발견"
+    },
+    {
+     "icon": "chat",
+     "label": "앤스로픽 해명"
+    },
+    {
+     "icon": "ok",
+     "label": "코드 삭제"
+    }
+   ],
+   "category": "활용·이슈",
+   "reason": "앤트로픽이 사용자 기기를 몰래 스캔하던 클로드 기능을 삭제한 사건으로, 여러 매체와 커뮤니티에서 크게 다뤄지는 AI 프라이버시 이슈다.",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News",
+    "The Verge"
+   ],
+   "heat": 71,
+   "original_title": "Anthropic removes Claude feature that silently scanned your devices",
+   "retried": true
+  }
+ ],
+ "blind": [
+  {
+   "text": "Marlin-4B 모델이 다른 인공지능 모델보다 빠른 속도를 기록했다는 소식",
+   "url": "https://github.com/simeronAI/marlin",
+   "by": [
+    "ai",
+    "popular"
+   ]
+  },
+  {
+   "text": "NVIDIA가 컴퓨터 작업을 제어하는 인공지능 도구 NOCA를 선보였다는 소식",
+   "url": "https://github.com/NVIDIA/NOCA",
+   "by": [
+    "ai"
+   ]
+  },
+  {
+   "text": "Anthropic이 사용자 기기를 무단 탐색하던 클로드 기능을 삭제했다는 소식",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+   "by": [
+    "ai",
+    "popular"
+   ]
+  },
+  {
+   "text": "다양한 플랫폼의 화면 디자인 작성을 돕는 인공지능 도구를 공개했다는 소식",
+   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "by": [
+    "popular"
+   ]
+  }
+ ],
+ "popular": [
+  {
+   "title": "Anthropic removes Claude feature that silently scanned your devices",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News",
+    "The Verge"
+   ],
+   "heat": 71,
+   "points": 620
+  },
+  {
+   "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+   "url": "https://github.com/simeronAI/marlin",
+   "source": "Hacker News",
+   "sources": [
+    "GeekNews",
+    "Hacker News"
+   ],
+   "heat": 67,
+   "points": 390
+  },
+  {
+   "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 60,
+   "points": 8272
+  }
+ ],
+ "candidates": [
+  {
+   "title": "Anthropic removes Claude feature that silently scanned your devices",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News",
+    "The Verge"
+   ],
+   "heat": 71,
+   "points": 620
+  },
+  {
+   "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+   "url": "https://github.com/simeronAI/marlin",
+   "source": "Hacker News",
+   "sources": [
+    "GeekNews",
+    "Hacker News"
+   ],
+   "heat": 67,
+   "points": 390
+  },
+  {
+   "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 60,
+   "points": 8272
+  },
+  {
+   "title": "BitterSecurity/Decepticon",
+   "url": "https://github.com/BitterSecurity/Decepticon",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 60,
+   "points": 5795
+  },
+  {
+   "title": "Anthropic is stealing researchers' work and banning their accounts?",
+   "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 60,
+   "points": 2039
+  },
+  {
+   "title": "NVIDIA/NOCA",
+   "url": "https://github.com/NVIDIA/NOCA",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 59,
+   "points": 7304
+  },
+  {
+   "title": "Leonxlnx/cinetic",
+   "url": "https://github.com/Leonxlnx/cinetic",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 59,
+   "points": 6968
+  },
+  {
+   "title": "thisnick/agent-wechat",
+   "url": "https://github.com/thisnick/agent-wechat",
+   "source": "GitHub daily",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 58,
+   "points": 1875
+  },
+  {
+   "title": "Removing a fraud prevention test from Claude",
+   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 55,
+   "points": 1082
+  },
+  {
+   "title": "mattpocock/skills",
+   "url": "https://github.com/mattpocock/skills",
+   "source": "GitHub daily",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 53,
+   "points": 1073
+  },
+  {
+   "title": "구글, 해킹으로 Gemini 4 Hydrogen과 Carbon 코드 유출",
+   "url": "https://news.hada.io/topic?id=39947&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "GeekNews",
+   "sources": [
+    "AI타임스",
+    "GeekNews"
+   ],
+   "heat": 20,
+   "points": 0
+  },
+  {
+   "title": "60 of our biggest announcements in 2026",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+   "source": "Google AI",
+   "sources": [
+    "Google AI"
+   ],
+   "heat": 20,
+   "points": 0
+  },
+  {
+   "title": "The latest AI news we announced in December 2026",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+   "source": "Google AI",
+   "sources": [
+    "Google AI"
+   ],
+   "heat": 20,
+   "points": 0
+  },
+  {
+   "title": "[12월29일] 2026년 AI 결산...예상을 앞지른 기술, 시험대에 오른 산업",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218957",
+   "source": "AI타임스",
+   "sources": [
+    "AI타임스"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "바이브 코딩으로 만든 프로젝트는 오픈소스라도 믿지 말라",
+   "url": "https://news.hada.io/topic?id=39962&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "GeekNews",
+   "sources": [
+    "GeekNews"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "사용자 모르게 답변을 제한한 Anthropic을 믿을 수 없는 이유",
+   "url": "https://news.hada.io/topic?id=39961&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "GeekNews",
+   "sources": [
+    "GeekNews"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "트럼프 전 AI 고문 \"앤트로픽은 가장 위험한 AI 기업\"...견제 촉구",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218988",
+   "source": "AI타임스",
+   "sources": [
+    "AI타임스"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "앤트로픽, 클로드로 PC·스마트폰 정보 수집...논란 일자 중단",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218953",
+   "source": "AI타임스",
+   "sources": [
+    "AI타임스"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "리만 가설 증명 코드로 AI 학습...큐원 수학 증명 성공률 39%→70%",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218984",
+   "source": "AI타임스",
+   "sources": [
+    "AI타임스"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+   "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+   "source": "TechCrunch",
+   "sources": [
+    "TechCrunch"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "AI will get cheaper to use, and pricier to build, in 2027",
+   "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+   "source": "TechCrunch",
+   "sources": [
+    "TechCrunch"
+   ],
+   "heat": 0,
+   "points": 0
+  }
+ ]
+}
