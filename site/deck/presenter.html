@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fee500'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h10' stroke='%23191919' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>발표자 화면</title>
 <style>
 *{box-sizing:border-box;margin:0}body{height:100vh;display:grid;grid-template:auto 1fr/1fr 400px;background:#191919;color:#f3f3f1;font:18px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
@@ -32,7 +33,7 @@ function draw() {
 function tick() {
   if (!t0) return;
   const s = Math.floor((Date.now() - t0) / 1000), end = notes[st?.n]?.end;
-  $("#timer").textContent = mm(s); $("#timer").className = s >= 600 ? "over" : s >= 540 ? "warn" : "";
+  $("#timer").textContent = mm(s); $("#timer").className = s >= 600 ? "over" : s >= (notes.at(-1)?.end || 540) ? "warn" : "";
   if (end) { $("#pace").textContent = s > end ? `${s - end}초 늦음` : `이 장은 ${mm(end)}까지`; $("#pace").className = s > end ? "late" : ""; }
 }
 bus.onmessage = (e) => { if (!("n" in e.data)) return; const first = !st; st = e.data; if (!first && !t0) t0 = Date.now(); draw(); tick(); };  // 첫 장을 넘기면 시계가 시작된다. 바로 시작하려면 T
