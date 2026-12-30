@@ -30,7 +30,7 @@ python3 setup_keys.py kakao    # 카카오 개발자 앱의 REST API 키와 클�
 ```bash
 python3 -m unittest discover -s tests && node tests/search.test.js
 ```
-`data/날짜.json`의 `popular`는 같은 날의 단순 인기순 3개입니다. AI가 고른 3개와 비교하는 데 씁니다. https://insung1939.github.io/ai-trend-briefing/check/ 에서 누가 고른 것인지 모르는 채로 평가합니다.
+`data/날짜.json`의 `popular`는 같은 날의 화제순 3개입니다. AI가 고른 3개와 비교하는 데 씁니다. https://insung1939.github.io/ai-trend-briefing/check/ 에서 누가 고른 것인지 모르는 채로 평가합니다.
 
 검색은 한글과 영어 이름을 같은 말로 봅니다. 묶음은 `site/search.js`에 있습니다.
 

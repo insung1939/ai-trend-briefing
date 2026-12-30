@@ -47,8 +47,8 @@ addEventListener("keydown", (e) => {
 setInterval(tick, 500);
 const read = (f) => fetch(f, { cache: "no-cache" }).then((r) => { if (!r.ok) throw f; return r.text(); });
 read("script.md").then((md) => {
-  const ends = [...md.matchAll(/^\| (\d) \|.*\| (\d+:\d+) \| (\d+:\d+) \|$/gm)].map((m) => sec(m[3]));
-  notes = md.split(/^---$/m)[0].split(/^## (?=\d\. )/m).slice(1).map((x, i) => { const [t, ...b] = x.split("\n"); return { title: t.replace(/^\d\. /, ""), end: ends[i], segs: b.join("\n").trim().split(/\s*\[클릭\]\s*/) }; });
+  const ends = [...md.matchAll(/^\| (\d+) \|.*\| (\d+:\d+) \| (\d+:\d+) \|$/gm)].map((m) => sec(m[3]));
+  notes = md.split(/^---$/m)[0].split(/^## (?=\d+\. )/m).slice(1).map((x, i) => { const [t, ...b] = x.split("\n"); return { title: t.replace(/^\d+\. /, ""), end: ends[i], segs: b.join("\n").trim().split(/\s*\[클릭\]\s*/) }; });
   draw(); send("hello");
 }).catch(() => { $("#script").textContent = "대본을 불러오지 못했습니다"; send("hello"); });
 read("qa.md").then((t) => ($("#qa").innerHTML = esc(t.replace(/^#.*\n/, "")))).catch(() => {});

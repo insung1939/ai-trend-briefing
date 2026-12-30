@@ -1,13 +1,7 @@
-// 발표 전에 바꿀 값
-const RESULT = { popular: "", ai: "" };            // 평가 페이지(../check/)의 결과. 예: "8 / 21". 비어 있으면 검증 계획으로 표시한다
-const COST = { miss: 20, read: 1 };                // 건당 분. 가정
-const SAVE = { before: 30, after: 3, days: 20 };   // 분, 분, 일. before는 가정
-
 const q = new URLSearchParams(location.search), preview = q.has("preview");  // preview: 발표자 화면 안의 작은 미리보기
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const slides = $$(".slide"), stage = $("#stage");
 let n = 0, step = 0, data = null;
-const votes = new Set();                           // 6장 즉석 투표. 저장하지 않으며 정식 평가 결과가 아니다
 const last = (s) => Math.max(0, ...[...s.querySelectorAll("[data-in]")].map((e) => +e.dataset.in));
 
 function show() {
@@ -16,6 +10,7 @@ function show() {
   slides[n].querySelectorAll("[data-in]").forEach((e) => e.classList.toggle("in", +e.dataset.in <= step));
   const f = slides[n].querySelector("iframe[data-src]");
   if (f && !f.src) f.src = f.dataset.src;
+  if (!f && document.activeElement?.tagName === "IFRAME") document.activeElement.blur();  // 시연 장을 떠나면 숫자 키도 다시 듣는다
   $("#bar").style.width = ((n + 1) / slides.length) * 100 + "%";
   $("#pos").textContent = `${n + 1} / ${slides.length}`;
   $("#dots").innerHTML = last(slides[n]) ? Array.from({ length: last(slides[n]) }, (_, i) => `<i class="${i < step ? "on" : ""}"></i>`).join("") : "";
@@ -40,7 +35,7 @@ function onKey(e) {
   else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key.toLowerCase() === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   else if (e.key.toLowerCase() === "p") open("presenter.html" + location.search, "presenter", "width=1200,height=760");
-  else if (/^[1-7]$/.test(e.key)) { closePop(); n = e.key - 1; step = 0; show(); }
+  else if (/^[0-9]$/.test(e.key)) { closePop(); n = e.key === "0" ? slides.findIndex((x) => x.classList.contains("demo")) : e.key - 1; step = 0; show(); }
   else if (e.key === "Home") { closePop(); n = step = 0; show(); }
 }
 addEventListener("keydown", onKey);
@@ -51,30 +46,14 @@ $("iframe").addEventListener("load", (e) => e.target.contentWindow.addEventListe
 stage.addEventListener("click", (e) => {
   if (e.target.id === "pop" || e.target.id === "pop-x") return closePop();
   if (e.target.closest("#pop")) return;
-  const vote = e.target.closest("[data-vote]"), pop = e.target.closest("[data-open]");
-  if (vote) { const u = vote.dataset.vote; votes.has(u) ? votes.delete(u) : votes.add(u); vote.setAttribute("aria-pressed", votes.has(u)); vote.blur(); return tally(); }
+  const pop = e.target.closest("[data-open]");
   if (pop) { pop.blur(); return openPop(pop.dataset.open); }
-  if (e.target.closest("input,label,.ballot")) return;
+  if (e.target.closest("input,label")) return;
   e.clientX < innerWidth / 3 ? prev() : next();
 });
-$$("input[type=range]").forEach((i) => i.addEventListener("change", () => i.blur()));  // 놓은 뒤에는 방향키가 다시 장을 넘긴다
 addEventListener("resize", fit);
 
 $("#by").textContent = q.get("by") || "";          // 이름은 공개 저장소에 두지 않고 ?by=이름 으로 넣는다
-const measured = RESULT.popular && RESULT.ai;
-$("#stage-name").textContent = measured ? "검증 근거와 한계" : "검증 계획과 한계";
-$("#miss").textContent = COST.miss; $("#read").textContent = COST.read;
-function save(before) {
-  $("#hours").textContent = +(((before - SAVE.after) * SAVE.days) / 60).toFixed(1);
-  $("#calc").textContent = `하루 ${before}분 → ${SAVE.after}분, 월 ${SAVE.days}일 기준 추정`;
-}
-$("#before").value = SAVE.before; save(SAVE.before);
-$("#before").addEventListener("input", (e) => save(+e.target.value));
-function dial() {
-  const v = +$("#dial").value, m = v * COST.read;
-  $("#dial-n").textContent = v; $("#dial-t").textContent = m < 60 ? `${m}분` : `${Math.floor(m / 60)}시간 ${m % 60}분`;
-}
-$("#dial").addEventListener("input", dial); dial();
 
 // ── 눌러서 여는 그날의 기록 ──
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -96,17 +75,6 @@ const POP = {
 function openPop(k) { if (!data) return; const [h, b] = POP[k](data); $("#pop-h").textContent = h; $("#pop-b").innerHTML = b; $("#pop").hidden = false; }
 function closePop() { $("#pop").hidden = true; }
 
-// ── 6장 즉석 투표 ──
-const mix = (s) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
-let blind = [];
-function tally() {
-  for (const [who, id, res] of [["popular", "pop", RESULT.popular], ["ai", "ai", RESULT.ai]]) {
-    const mine = blind.filter((x) => x.by.includes(who));
-    $("#l-" + id).textContent = votes.size ? "방금 고른 것" : "“네”라고 답한 소식";
-    $("#r-" + id).textContent = votes.size ? `${mine.filter((x) => votes.has(x.url)).length} / ${mine.length}` : res || "기록 중";
-  }
-}
-
 // ── 발표자 화면(P)과 연결 ──
 const bus = "BroadcastChannel" in window ? new BroadcastChannel("ai-briefing-deck") : null;
 function tell() { bus?.postMessage({ n, step, max: last(slides[n]), total: slides.length }); }
@@ -122,15 +90,14 @@ const fill = (sel, list) => $$(sel).forEach((ol) => ol.replaceChildren(...list.m
   data = { ...d, sent: log[day] };
   const [, m, dd] = day.split("-");
   $$("[data-day]").forEach((e) => (e.textContent = `${+m}월 ${+dd}일`));
-  const picked = (who, spare) => (d.blind || []).filter((x) => x.by.includes(who)).map((x) => x.text + (x.by.length > 1 ? "\u0000" : "")).concat(d.blind?.length ? [] : spare);
+  if (d.candidates?.length) $('[data-n="cands"]').textContent = d.candidates.length;
+  const kind = (k) => (/OpenAI|Anthropic|Google|Hugging/.test(k) ? "official" : /GitHub|Hacker|GeekNews|Simon/.test(k) ? "community" : "news"), sum = {};
+  for (const [k, v] of Object.entries(d.status || {})) sum[kind(k)] = (sum[kind(k)] || 0) + (+v || 0);
+  $$("[data-kind]").forEach((e) => (e.textContent = sum[e.dataset.kind] || 0));
   fill("[data-lines]", d.items.map((x, i) => `${i + 1}. ${x.line}`));
-  fill("[data-ai]", picked("ai", d.items.map((x) => x.title))); fill("[data-pop]", picked("popular", (d.popular || []).map((x) => x.title)));
-  $$(".vs li").forEach((li) => { if (li.textContent.endsWith("\u0000")) { li.textContent = li.textContent.slice(0, -1); li.append(" ", Object.assign(document.createElement("small"), { textContent: "(양쪽 모두)" })); } });
-  if (d.collected) { $$('[data-n="collected"]').forEach((e) => (e.textContent = d.collected)); $("#dial").max = d.collected; $("#dial").value = d.collected; dial(); }
-  blind = d.blind?.length ? d.blind : [...d.items.map((x) => ({ text: x.title, url: x.url, by: ["ai"] })), ...(d.popular || []).map((x) => ({ text: x.title, url: x.url, by: ["popular"] }))];
-  $("#ballot").innerHTML = [...blind].sort((a, b) => mix(day + a.url) - mix(day + b.url)).map((x) => `<button data-vote="${esc(x.url)}" aria-pressed="false"><span>${esc(x.text)}</span></button>`).join("");
+  if (d.collected) { $$('[data-n="collected"]').forEach((e) => (e.textContent = d.collected)); }
 })();
 
 n = Math.min(slides.length, Math.max(1, parseInt(location.hash.slice(1)) || 1)) - 1;
 if (q.has("all")) { step = 9; slides.forEach((s) => (s.dataset.step = 9)); }  // 확인용·PDF용: 모든 단계를 한 번에
-tally(); fit(); show();
+fit(); show();
