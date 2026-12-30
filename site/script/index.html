@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>발표 대본</title>
+<style>
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:19px/1.65 "Apple SD Gothic Neo",Pretendard,sans-serif;color:#111;background:#fff;word-break:keep-all;-webkit-text-size-adjust:100%;touch-action:manipulation}
+#top{position:sticky;top:0;z-index:2;background:#191919;color:#fff;padding:calc(8px + env(safe-area-inset-top)) 16px 10px}
+.r{display:flex;align-items:center;gap:10px}#time{font:800 36px/1.1 ui-monospace,Menlo,monospace}#top.warn #time{color:#fee500}#top.over #time{color:#ff8a70}
+#pace{flex:1;white-space:nowrap;font-size:13px;line-height:1.35;color:#c9c9c4}#pace b{display:block;font-size:16px;color:#fff}#pace.late b{color:#ff8a70}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:44px;padding:0 12px;background:#3a3a38;color:#fff;cursor:pointer}#go{background:#fee500;color:#191919}
+#bar{height:4px;background:#3a3a38;margin-top:8px;border-radius:4px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#fee500}
+main{padding:20px 20px calc(110px + env(safe-area-inset-bottom));max-width:640px;margin:auto}
+h1{display:flex;gap:12px;align-items:baseline;font-size:21px;line-height:1.35;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:14px}h1 b{font-size:34px;line-height:1}h1 small{margin-left:auto;font-size:14px;font-weight:400;color:#666;white-space:nowrap}
+main p+p{margin-top:.5em}i.a{color:#1d5fd0;font-size:.9em}.k{display:flex;align-items:center;gap:10px;margin:.6em 0;color:#1d5fd0;font-size:14px;font-weight:700}.k:before,.k:after{content:"";flex:1;height:1px;background:#a9c4f0}.k span{background:#e3edfd;border-radius:20px;padding:1px 12px}
+#nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #ddd}#nav button{min-height:54px;background:#eee;color:#111}#next{flex:1;background:#fee500!important}
+.li{display:flex;width:100%;gap:10px;align-items:center;background:none;color:#111;border-bottom:1px solid #ddd;border-radius:0;padding:0 4px;text-align:left}.li.on{background:#fff6b3}.li span:last-child{margin-left:auto;font-weight:400;font-size:15px;color:#666}
+h3{font-size:19px;line-height:1.4;margin:20px 0 4px}
+</style></head><body>
+<div id="top"><div class="r"><div id="time">0:00</div><div id="pace"><b>시작을 누르세요</b>목표 9분 15초</div><button id="go">시작</button><button id="reset" hidden>처음</button></div><div id="bar"><i></i></div></div>
+<main id="m">불러오는 중...</main>
+<div id="nav"><button id="prev">이전</button><button id="list">목차</button><button id="qa">Q&amp;A</button><button id="next">다음</button></div>
+<script>
+const $ = (s) => document.querySelector(s), KEY = "ai-briefing-script";
+const sec = (t) => t.split(":").reduce((a, b) => a * 60 + +b, 0), mm = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*\((.+?)\)\*/g, '<i class="a">[$1]</i>').replace(/\*(.+?)\*/g, '<i class="a">$1</i>');
+const para = (t) => t.trim().split("\n").filter((x) => x.trim()).map((x) => `<p>${esc(x)}</p>`).join("");
+// start: 시작한 시각, held: 멈추기 전까지 흐른 시간(ms). 화면이 꺼지거나 새로고침해도 이어진다
+let S = { n: 0, start: 0, held: 0 }, view = "slide", notes = [], qa = "", lock = null;
+try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const passed = () => Math.floor((S.held + (S.start ? Date.now() - S.start : 0)) / 1000);
+async function awake() { try { if (S.start && document.visibilityState === "visible" && !lock) { lock = await navigator.wakeLock.request("screen"); lock.onrelease = () => (lock = null); } } catch {} }
+function draw() {
+  const s = notes[S.n]; if (!s) return;
+  if (view === "list") $("#m").innerHTML = notes.map((x, i) => `<button class="li ${i === S.n ? "on" : ""}" data-i="${i}"><b>${i + 1}</b><span>${esc(x.title)}</span><span>${mm(x.from)}</span></button>`).join("");
+  else if (view === "qa") $("#m").innerHTML = "<h1><b>Q</b>예상 질문</h1>" + qa;
+  else $("#m").innerHTML = `<h1><b>${S.n + 1}</b>${esc(s.title)}<small>${mm(s.from)} ~ ${mm(s.end)}</small></h1>` + s.segs.map((t, i) => (i ? `<div class="k"><span>클릭 ▸ ${i}</span></div>` : "") + para(t)).join("");
+  $("#prev").disabled = view === "slide" && !S.n;
+  $("#next").textContent = view !== "slide" ? "대본으로" : S.n < notes.length - 1 ? "다음" : "끝";
+  scrollTo(0, 0); tick();
+}
+function tick() {
+  const s = notes[S.n]; if (!s) return;
+  const t = passed(), total = notes.at(-1).end, began = S.start || S.held;
+  $("#time").textContent = mm(t); $("#top").className = t >= 600 ? "over" : t >= 540 ? "warn" : "";
+  $("#go").textContent = S.start ? "멈춤" : S.held ? "계속" : "시작"; $("#reset").hidden = !!S.start || !S.held;
+  $("#bar i").style.width = Math.min(100, (t / 600) * 100) + "%";
+  const late = began && t > s.end;
+  $("#pace").className = late ? "late" : "";
+  $("#pace").innerHTML = !began ? `<b>시작을 누르세요</b>목표 ${mm(total)}` : `<b>${late ? `${mm(t - s.end)} 늦음` : `이 장 ${mm(s.end - t)} 남음`}</b>${t < 600 ? `10분까지 ${mm(600 - t)}` : "10분이 지났어요"}`;
+}
+const move = (d) => { if (view !== "slide") view = "slide"; else if (d > 0 && S.n === notes.length - 1) view = "qa"; else S.n = Math.max(0, S.n + d); save(); draw(); };
+$("#next").onclick = () => move(1); $("#prev").onclick = () => move(-1);
+$("#list").onclick = () => { view = view === "list" ? "slide" : "list"; draw(); }; $("#qa").onclick = () => { view = view === "qa" ? "slide" : "qa"; draw(); };
+$("#m").onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) { S.n = +b.dataset.i; view = "slide"; save(); draw(); } };
+$("#go").onclick = () => { if (S.start) { S.held += Date.now() - S.start; S.start = 0; lock?.release(); } else { S.start = Date.now(); awake(); } save(); tick(); };
+$("#reset").onclick = () => { S = { n: 0, start: 0, held: 0 }; view = "slide"; save(); draw(); };
+document.addEventListener("visibilitychange", () => { awake(); tick(); });
+setInterval(tick, 250);
+const read = (f) => fetch(f, { cache: "no-cache" }).then((r) => { if (!r.ok) throw f; return r.text(); });
+read("../deck/script.md").then((md) => {
+  const rows = [...md.matchAll(/^\| (\d+) \|.*\| (\d+:\d+) \| (\d+:\d+) \|$/gm)].map((m) => sec(m[3]));
+  notes = md.split(/^---$/m)[0].split(/^## (?=\d+\. )/m).slice(1).map((x, i) => { const [t, ...b] = x.split("\n"); return { title: t.replace(/^\d+\. /, ""), from: rows[i - 1] || 0, end: rows[i], segs: b.join("\n").trim().split(/\s*\[클릭\]\s*/) }; });
+  S.n = Math.min(S.n, notes.length - 1); draw(); awake();
+}).catch(() => { $("#m").textContent = "대본을 불러오지 못했습니다. 새로고침해 주세요"; });
+read("../deck/qa.md").then((t) => { qa = [...t.matchAll(/\*\*(\d+\. .*?)\*\*\n([\s\S]*?)(?=\n\*\*\d+\. |$(?![\s\S]))/g)].map((m) => `<h3>${esc(m[1])}</h3>${para(m[2])}`).join(""); if (view === "qa") draw(); }).catch(() => {});
+</script></body></html>
