@@ -1,0 +1,419 @@
+{
+ "date": "2027-01-01",
+ "origin": "auto",
+ "made_at": "2027-01-01T07:24:47+09:00",
+ "collected": 112,
+ "models": [
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-helium"
+ ],
+ "status": {
+  "OpenAI": 0,
+  "Google AI": 0,
+  "Google DeepMind": 0,
+  "Hugging Face": 0,
+  "Simon Willison": 1,
+  "GeekNews": 13,
+  "TechCrunch": 3,
+  "The Verge": 5,
+  "Ars Technica": 0,
+  "AI타임스": 29,
+  "Anthropic": 0,
+  "Hacker News": 42,
+  "GitHub daily": 7,
+  "GitHub weekly": 12
+ },
+ "items": [
+  {
+   "title": "Grok 5 베타, 업무 평가에서 더 낫고 싸요",
+   "line": "Grok 5 베타, 업무 평가에서 GPT-6.3 Astra보다 낫고 55% 싸요.",
+   "what": "차량 제어 프로그램 수정과 3D 세계 제작을 돕는 Grok 5 베타예요.",
+   "how": "베타 참여 신청을 받아야 써볼 수 있어요.",
+   "where": "개인 3D 제작부터 일·공부 코딩과 업무에 쓰되, 베타라 결과 확인이 필요해요.",
+   "quote_what": "SpaceX Super Intelligence가 차량 제어 소프트웨어 수정부터 브라우저용 3D 세계 제작 까지 맡길 수 있는 Grok 5를 베타로 출시함",
+   "quote_how": "베타 참여 신청 을 받아 Grok Buil …",
+   "tags": [
+    "스페이스X",
+    "SpaceX",
+    "그록 5",
+    "Grok 5",
+    "그록 4.7",
+    "Grok 4.7",
+    "지피티 6.3 아스트라",
+    "GPT-6.3 Astra"
+   ],
+   "flow": [
+    {
+     "icon": "code",
+     "label": "코딩·3D 작업"
+    },
+    {
+     "icon": "chip",
+     "label": "처리량 5배"
+    },
+    {
+     "icon": "ok",
+     "label": "평가비용55%↓"
+    }
+   ],
+   "category": "LLM",
+   "reason": "SpaceX가 코딩·엔지니어링·3D 제작을 겨냥한 Grok 5 베타를 출시했고, 자체 로켓 제어 평가에서 Grok 4.7보다 61.7%p 높은 94.8%를 기록한 주요 모델 소식이다.",
+   "url": "https://news.hada.io/topic?id=40096&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "GeekNews",
+   "sources": [
+    "GeekNews"
+   ],
+   "heat": 0,
+   "original_title": "SpaceX, 코딩과 엔지니어링용 AI Grok 5 베타 출시",
+   "retried": true
+  },
+  {
+   "title": "AI 실수 줄이는 mattpocock/skills",
+   "line": "mattpocock/skills로 어떤 AI든 잦은 실수를 줄여요.",
+   "what": "어떤 AI 모델과도 조합해 쓰는 작고 고치기 쉬운 작업 지침 모음이에요.",
+   "how": "AI 도구에 자동 갱신 플러그인이나 직접 고치는 파일로 설치해 써요.",
+   "where": "AI로 서비스를 만들 때 주고받는 말을 맞추고 오류를 줄이는 데 써요.",
+   "quote_what": "These skills are designed to be small, easy to adapt, and composable. They work with any model.",
+   "quote_how": "A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand.",
+   "tags": [
+    "mattpocock/skills",
+    "클로드 코드",
+    "Claude Code",
+    "코덱스",
+    "Codex",
+    "깃허브 코파일럿",
+    "GitHub Copilot"
+   ],
+   "flow": [
+    {
+     "icon": "chat",
+     "label": "먼저 질문받기"
+    },
+    {
+     "icon": "doc",
+     "label": "공통 용어 정리"
+    },
+    {
+     "icon": "ok",
+     "label": "점검하며 완성"
+    }
+   ],
+   "category": "오픈소스",
+   "reason": "실무 엔지니어의 .agents 디렉터리에서 바로 공개한 에이전트 스킬 모음으로, GitHub에서 높은 관심을 얻고 있어 개발 워크플로에 즉시 참고·적용할 수 있다.",
+   "url": "https://github.com/mattpocock/skills",
+   "source": "GitHub daily",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 60,
+   "original_title": "mattpocock/skills",
+   "retried": true
+  },
+  {
+   "title": "챗GPT 데스크톱, 학습·분석 꺼도 코드 전송",
+   "line": "챗GPT 데스크톱이 학습·분석을 꺼도 작업 코드가 서버로 전송돼 문제예요.",
+   "what": "기업 미보관(ZDR) 외 계정의 로컬 Git 변경 등 최대 1 MiB가 평문 전송돼요.",
+   "how": "독립 실행형 codex CLI를 쓰거나 앱을 API 키·맞춤 연결 모드로 바꿔요.",
+   "where": "개인·업무·공부용 Git 폴더의 변경 내용·비밀 키는 학습·분석을 꺼도 전송될 수 있어 주의해요.",
+   "quote_what": "Any conversation inside a local Git repository triggers codex_turn_diff_event , uploading up to 1 MiB of plaintext workspace diffs past both opt-outs.",
+   "quote_how": "For sensitive Git repositories, use the standalone codex CLI or switch ChatGPT Desktop to API key or custom endpoint mode.",
+   "tags": [
+    "챗GPT",
+    "ChatGPT",
+    "오픈AI",
+    "OpenAI",
+    "코덱스",
+    "Codex",
+    "깃",
+    "Git"
+   ],
+   "flow": [
+    {
+     "icon": "doc",
+     "label": "학습·분석 끄기"
+    },
+    {
+     "icon": "chat",
+     "label": "대화 입력"
+    },
+    {
+     "icon": "code",
+     "label": "코드 평문 전송"
+    }
+   ],
+   "category": "활용·이슈",
+   "reason": "학습과 분석 설정을 꺼도 ChatGPT 데스크톱 앱이 로컬 코드를 업로드한다는 보안·프라이버시 이슈로 HN에서 댓글 424개가 달리며 크게 논의되고 있다.",
+   "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 59,
+   "original_title": "ChatGPT Desktop uploads local code with training and analytics off",
+   "retried": true
+  }
+ ],
+ "blind": [
+  {
+   "text": "SpaceX가 코딩·엔지니어링용 Grok 5 베타를 출시했다는 소식",
+   "url": "https://news.hada.io/topic?id=40096&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "by": [
+    "ai"
+   ]
+  },
+  {
+   "text": "mattpocock/skills의 AI 에이전트 작업 스킬 모음",
+   "url": "https://github.com/mattpocock/skills",
+   "by": [
+    "ai",
+    "popular"
+   ]
+  },
+  {
+   "text": "ChatGPT Desktop이 학습·분석을 꺼도 코드를 보낸다는 주장",
+   "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+   "by": [
+    "ai"
+   ]
+  },
+  {
+   "text": "모바일과 PC에서 코딩 에이전트를 쓰는 dsh-Go 도구",
+   "url": "https://github.com/ccch1mneyyy/dsh-Go",
+   "by": [
+    "popular"
+   ]
+  },
+  {
+   "text": "클로드 Desktop이 대화 제목을 Sift에 보냈다는 주장",
+   "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+   "by": [
+    "popular"
+   ]
+  }
+ ],
+ "popular": [
+  {
+   "title": "ccch1mneyyy/dsh-Go",
+   "url": "https://github.com/ccch1mneyyy/dsh-Go",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 60,
+   "points": 15456
+  },
+  {
+   "title": "mattpocock/skills",
+   "url": "https://github.com/mattpocock/skills",
+   "source": "GitHub daily",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 60,
+   "points": 1482
+  },
+  {
+   "title": "Claude Sift Beacon Evidence",
+   "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 60,
+   "points": 1333
+  }
+ ],
+ "candidates": [
+  {
+   "title": "ccch1mneyyy/dsh-Go",
+   "url": "https://github.com/ccch1mneyyy/dsh-Go",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 60,
+   "points": 15456
+  },
+  {
+   "title": "mattpocock/skills",
+   "url": "https://github.com/mattpocock/skills",
+   "source": "GitHub daily",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 60,
+   "points": 1482
+  },
+  {
+   "title": "Claude Sift Beacon Evidence",
+   "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 60,
+   "points": 1333
+  },
+  {
+   "title": "0x0funky/agent-sprite-forge",
+   "url": "https://github.com/0x0funky/agent-sprite-forge",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 59,
+   "points": 7338
+  },
+  {
+   "title": "ChatGPT Desktop uploads local code with training and analytics off",
+   "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 59,
+   "points": 1202
+  },
+  {
+   "title": "How LLMs work, an intuitive and visual guide",
+   "url": "https://www.jonathanlhuang.com/llms/",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 59,
+   "points": 1117
+  },
+  {
+   "title": "firecrawl/firecrawl",
+   "url": "https://github.com/firecrawl/firecrawl",
+   "source": "GitHub daily",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 58,
+   "points": 1192
+  },
+  {
+   "title": "opendatalab/MinerU",
+   "url": "https://github.com/opendatalab/MinerU",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 57,
+   "points": 3770
+  },
+  {
+   "title": "BitterSecurity/Decepticon",
+   "url": "https://github.com/BitterSecurity/Decepticon",
+   "source": "GitHub weekly",
+   "sources": [
+    "GitHub"
+   ],
+   "heat": 56,
+   "points": 8483
+  },
+  {
+   "title": "Shrooms.md – recreational drugs for your agent",
+   "url": "https://github.com/xraymemory/shrooms.md",
+   "source": "Hacker News",
+   "sources": [
+    "Hacker News"
+   ],
+   "heat": 55,
+   "points": 695
+  },
+  {
+   "title": "'그록 5' 베타 출시...지능 25점 상승하며 \"AI 3강\" 진입",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=219081",
+   "source": "AI타임스",
+   "sources": [
+    "AI타임스"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "SpaceX, 코딩과 엔지니어링용 AI Grok 5 베타 출시",
+   "url": "https://news.hada.io/topic?id=40096&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "GeekNews",
+   "sources": [
+    "GeekNews"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "River AI, 코딩과 추론용 River-1-Base의 가중치 2.66조 개 공개",
+   "url": "https://news.hada.io/topic?id=40095&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "GeekNews",
+   "sources": [
+    "GeekNews"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "[신년사] 배경훈 부총리 \"프론티어 AI 본격 착수...피지컬 AI 세계 1강 도전\"",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=219079",
+   "source": "AI타임스",
+   "sources": [
+    "AI타임스"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "[신년사] 배충식 KAIST 총장 \"AI 교육 혁신, 창의성·판단력 인재 양성\"",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=219040",
+   "source": "AI타임스",
+   "sources": [
+    "AI타임스"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "2027년 ‘AI 곱하기 10’…기술도 세상을 바꾸는 속도도 빨라진다",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=219080",
+   "source": "AI타임스",
+   "sources": [
+    "AI타임스"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "Show HN: Picgrep - 객체 수와 위치로 검색하는 이미지용 ripgrep",
+   "url": "https://news.hada.io/topic?id=40094&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+   "source": "GeekNews",
+   "sources": [
+    "GeekNews"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "AI is coming up with math that even experts find strange",
+   "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+   "source": "TechCrunch",
+   "sources": [
+    "TechCrunch"
+   ],
+   "heat": 0,
+   "points": 0
+  },
+  {
+   "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+   "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+   "source": "TechCrunch",
+   "sources": [
+    "TechCrunch"
+   ],
+   "heat": 0,
+   "points": 0
+  }
+ ]
+}
